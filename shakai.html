@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中3社会 定期テスト対策アプリ｜松陰塾 宮前平校</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#faf9f6;
+  --card:#ffffff;
+  --border:#e6e3da;
+  --text:#1a1917;
+  --text2:#6b6760;
+  --text3:#a8a49c;
+  --blue:#2563eb;
+  --blue-lt:#eff6ff;
+  --green:#16a34a;
+  --green-lt:#f0fdf4;
+  --red:#dc2626;
+  --red-lt:#fef2f2;
+  --yellow:#d97706;
+  --yellow-lt:#fffbeb;
+  --rank-s:#b45309;
+  --rank-s-bg:#fef3c7;
+  --rank-a:#1d4ed8;
+  --rank-a-bg:#dbeafe;
+  --rank-b:#6d28d9;
+  --rank-b-bg:#ede9fe;
+  --r:12px;
+}
+body{font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+#app{max-width:580px;margin:0 auto;padding:1.25rem 1rem 5rem}
+.screen{display:none}.screen.active{display:block}
+
+/* ヘッダー */
+.hd{text-align:center;padding:1.5rem 0 1rem}
+.hd-title{font-size:20px;font-weight:700;letter-spacing:0.02em;color:var(--text)}
+.hd-sub{font-size:12px;color:var(--text3);margin-top:3px}
+.hd-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--rank-s-bg);color:var(--rank-s);margin-top:8px;letter-spacing:0.05em}
+
+/* カード */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem;box-shadow:0 1px 8px rgba(0,0,0,0.05)}
+
+/* フォーム */
+.field-label{font-size:11px;font-weight:700;color:var(--text2);display:block;margin-bottom:5px;letter-spacing:0.06em;text-transform:uppercase}
+input[type=text]{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:15px;background:var(--card);color:var(--text);font-family:inherit;transition:border-color 0.15s}
+input[type=text]:focus{outline:none;border-color:var(--blue)}
+
+/* ボタン */
+.btn{display:block;width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;background:var(--card);color:var(--text);transition:all 0.15s;text-align:center;font-family:inherit}
+.btn:hover{background:var(--bg)}
+.btn-blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-blue:hover{background:#1d4ed8}
+.btn-yellow{background:#d97706;color:#fff;border-color:#d97706}
+.btn-yellow:hover{background:#b45309}
+.btn-sm{padding:9px 16px;font-size:13px;width:auto;display:inline-block}
+.btn+.btn{margin-top:8px}
+
+/* ランクカード */
+.rank-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:1rem}
+.rank-card{border:2px solid var(--border);border-radius:10px;padding:1rem 0.5rem;cursor:pointer;background:var(--card);text-align:center;transition:all 0.15s;position:relative}
+.rank-card:hover:not(.locked){transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.rank-card.locked{opacity:0.4;cursor:not-allowed}
+.rank-card.cleared{border-color:var(--green)}
+.rank-s-card{border-color:var(--rank-s-bg)}
+.rank-a-card{border-color:var(--rank-a-bg)}
+.rank-b-card{border-color:var(--rank-b-bg)}
+.rank-letter{font-size:28px;font-weight:800;margin-bottom:3px}
+.rank-s-card .rank-letter{color:var(--rank-s)}
+.rank-a-card .rank-letter{color:var(--rank-a)}
+.rank-b-card .rank-letter{color:var(--rank-b)}
+.rank-goal{font-size:10px;color:var(--text2);margin-top:2px;line-height:1.4}
+.rank-status{font-size:10px;margin-top:6px;padding:2px 6px;border-radius:5px;display:inline-block;font-weight:600}
+.st-clear{background:var(--green-lt);color:var(--green)}
+.st-lock{background:var(--bg);color:var(--text3)}
+.st-doing{background:var(--yellow-lt);color:var(--yellow)}
+
+/* 進捗バー */
+.progress-wrap{background:var(--border);border-radius:4px;height:5px;margin-bottom:1.25rem}
+.progress-bar{height:5px;background:var(--blue);border-radius:4px;transition:width 0.3s}
+
+/* クイズ */
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem}
+.q-meta-left{display:flex;align-items:center;gap:8px}
+.q-type-badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;letter-spacing:0.04em}
+.qt-mc{background:#dbeafe;color:#1d4ed8}
+.qt-fb{background:#fce7f3;color:#9d174d}
+.qt-ti{background:#d1fae5;color:#065f46}
+.qt-sa{background:#ede9fe;color:#5b21b6}
+.q-counter{font-size:13px;color:var(--text2)}
+
+.q-rank-badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px}
+.qr-S{background:var(--rank-s-bg);color:var(--rank-s)}
+.qr-A{background:var(--rank-a-bg);color:var(--rank-a)}
+.qr-B{background:var(--rank-b-bg);color:var(--rank-b)}
+
+.q-text{font-size:17px;font-weight:600;color:var(--text);margin-bottom:1.25rem;line-height:1.7;padding:1rem 1.25rem;background:var(--bg);border-radius:10px;border-left:3px solid var(--blue)}
+
+.hint-box{font-size:13px;color:var(--text2);margin-bottom:1rem;padding:8px 12px;background:var(--yellow-lt);border-radius:8px;display:none}
+.hint-box.show{display:block}
+.hint-toggle{font-size:12px;color:var(--yellow);cursor:pointer;margin-bottom:0.75rem;display:inline-block;font-weight:600}
+
+/* 4択 */
+.choices{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:1rem}
+.choice-btn{padding:13px 16px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;cursor:pointer;background:var(--card);color:var(--text);transition:all 0.15s;font-family:inherit;text-align:left;line-height:1.5;font-weight:500}
+.choice-btn:hover{background:var(--bg);border-color:var(--blue)}
+.choice-btn.correct{background:var(--green-lt);border-color:var(--green);color:var(--green)}
+.choice-btn.wrong{background:var(--red-lt);border-color:var(--red);color:var(--red)}
+
+/* 入力 */
+.input-wrap{margin-bottom:1rem}
+.input-wrap input{margin-bottom:0.75rem}
+
+/* フィードバック */
+.feedback{font-size:14px;padding:12px 14px;border-radius:8px;margin-bottom:1rem;display:none;line-height:1.7;white-space:pre-line}
+.feedback.show{display:block}
+.fb-ok{background:var(--green-lt);color:#14532d}
+.fb-ng{background:var(--red-lt);color:#7f1d1d}
+
+.explanation-box{font-size:13px;padding:10px 14px;background:var(--blue-lt);color:#1e3a8a;border-radius:8px;margin-bottom:1rem;line-height:1.7;display:none}
+.explanation-box.show{display:block}
+
+/* 結果 */
+.score-big{font-size:56px;font-weight:800;text-align:center;color:var(--text);margin:1rem 0 0.25rem;line-height:1}
+.score-pct{font-size:15px;color:var(--text2);text-align:center;margin-bottom:0.75rem}
+.result-msg{font-size:14px;padding:10px 14px;border-radius:8px;text-align:center;margin-bottom:1rem;font-weight:600;display:none}
+.result-msg.show{display:block}
+.msg-clear{background:var(--green-lt);color:var(--green)}
+.msg-retry{background:var(--yellow-lt);color:var(--yellow)}
+
+.wrong-list{margin-bottom:1rem}
+.wrong-item{font-size:13px;padding:8px 12px;border-radius:7px;background:var(--red-lt);color:var(--red);margin-bottom:4px}
+
+.notify{font-size:12px;color:var(--text3);text-align:center;margin-top:0.5rem}
+
+/* ユーザーチップ */
+.user-chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 14px;margin-bottom:1rem}
+
+.sec-title{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.75rem}
+
+/* テスト直前モード */
+.exam-banner{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;border-radius:10px;padding:1rem 1.25rem;margin-bottom:1rem;display:none}
+.exam-banner.show{display:block}
+.exam-banner-title{font-size:15px;font-weight:700}
+.exam-banner-sub{font-size:12px;opacity:0.9;margin-top:3px}
+
+/* 間違いリスト画面 */
+.wrong-review-item{padding:10px 14px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;font-size:13px;line-height:1.6}
+.wrong-q{font-weight:600;color:var(--text);margin-bottom:3px}
+.wrong-a{color:var(--green);font-size:12px}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- 名前入力 -->
+<div id="screen-entry" class="screen active">
+  <div class="hd">
+    <div class="hd-title">中3社会 定期テスト対策</div>
+    <div class="hd-sub">松陰塾 宮前平校</div>
+    <div class="hd-badge">歴史｜近代〜第一次世界大戦</div>
+  </div>
+  <div class="card">
+    <label class="field-label">お名前</label>
+    <input type="text" id="input-name" placeholder="例：田中たろう" autocomplete="off" style="margin-bottom:1rem">
+    <button class="btn btn-blue" onclick="startApp()">スタート</button>
+  </div>
+</div>
+
+<!-- ランク選択 -->
+<div id="screen-rank" class="screen">
+  <div class="user-chip" id="user-chip"></div>
+  <div class="card">
+    <div class="sec-title">ランクを選んでください</div>
+    <div class="rank-grid">
+      <div class="rank-card rank-s-card" id="rc-S" onclick="selectRank('S')">
+        <div class="rank-letter">S</div>
+        <div class="rank-goal">30〜40点<br>目標</div>
+        <div class="rank-status st-doing" id="rs-S">挑戦中</div>
+      </div>
+      <div class="rank-card rank-a-card locked" id="rc-A" onclick="selectRank('A')">
+        <div class="rank-letter">A</div>
+        <div class="rank-goal">50〜60点<br>目標</div>
+        <div class="rank-status st-lock" id="rs-A">Sクリアで解放</div>
+      </div>
+      <div class="rank-card rank-b-card locked" id="rc-B" onclick="selectRank('B')">
+        <div class="rank-letter">B</div>
+        <div class="rank-goal">70点以上<br>目標</div>
+        <div class="rank-status st-lock" id="rs-B">Aクリアで解放</div>
+      </div>
+    </div>
+    <div class="exam-banner" id="exam-banner">
+      <div class="exam-banner-title">🔥 テスト直前モード 解放！</div>
+      <div class="exam-banner-sub">Sランクを制覇しました。直前モードで総仕上げ！</div>
+    </div>
+    <button class="btn btn-yellow" id="exam-btn" onclick="startExamMode()" style="display:none;margin-bottom:8px">🔥 テスト直前モードへ</button>
+    <button class="btn" id="wrong-btn" onclick="showWrongList()" style="display:none">❌ 間違えた問題を復習する</button>
+  </div>
+</div>
+
+<!-- クイズ画面 -->
+<div id="screen-quiz" class="screen">
+  <div class="q-meta">
+    <div class="q-meta-left">
+      <span class="q-rank-badge" id="q-rank-badge"></span>
+      <span class="q-type-badge" id="q-type-badge"></span>
+    </div>
+    <span class="q-counter" id="q-counter"></span>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="q-progress"></div></div>
+  <div id="q-content"></div>
+  <span class="hint-toggle" onclick="toggleHint()">💡 ヒントを見る</span>
+  <div class="hint-box" id="hint-box"></div>
+  <div class="feedback" id="q-feedback"></div>
+  <div class="explanation-box" id="q-explanation"></div>
+  <button class="btn btn-blue" id="q-next-btn" onclick="nextQuestion()" style="display:none;margin-top:0.5rem">次の問題へ →</button>
+</div>
+
+<!-- 結果画面 -->
+<div id="screen-result" class="screen">
+  <div class="card">
+    <div class="sec-title" id="res-tag"></div>
+    <div class="score-big" id="res-score"></div>
+    <div class="score-pct" id="res-pct"></div>
+    <div class="result-msg" id="res-msg"></div>
+    <div class="wrong-list" id="res-wrongs"></div>
+    <div class="notify" id="notify-status"></div>
+  </div>
+  <button class="btn" onclick="retryQuiz()" style="margin-bottom:8px">もう一度挑戦</button>
+  <button class="btn btn-blue" onclick="showScreen('screen-rank')">ランク選択に戻る</button>
+</div>
+
+<!-- 間違い一覧画面 -->
+<div id="screen-wrong" class="screen">
+  <div class="card">
+    <div class="sec-title">間違えた問題一覧</div>
+    <div id="wrong-list-content"></div>
+  </div>
+  <button class="btn btn-blue" onclick="startWrongOnlyQuiz()" style="margin-bottom:8px" id="wrong-quiz-btn">間違えた問題だけ挑戦</button>
+  <button class="btn" onclick="showScreen('screen-rank')">ランク選択に戻る</button>
+</div>
+
+</div>
+
+<script>
+var WEBHOOK="https://discordapp.com/api/webhooks/1512371851567829055/iK62fOT9C56UJ_HbL7xWMJ8F6ECAoKmSAl98rMYzv-pcS20Lr9iUVWr6knfxm_XGpS0e";
+
+var DB=
+[
+  {"id":"S001","rank":"S","question_type":"multiple_choice","question":"1853年、黒船で日本に来航し、開国を求めたアメリカの使節は誰ですか。","choices":["ペリー","ハリス","マッカーサー","リンカーン"],"answer":"ペリー","hint":"黒船で浦賀に来た人物です。","explanation":"1853年、アメリカのペリーが浦賀に来航し、日本に開国を求めました。"},
+  {"id":"S002","rank":"S","question_type":"multiple_choice","question":"ペリーが来航した場所はどこですか。","choices":["浦賀","長崎","函館","横浜"],"answer":"浦賀","hint":"神奈川県にある港です。","explanation":"ペリーは神奈川県の浦賀に来航しました。"},
+  {"id":"S003","rank":"S","question_type":"multiple_choice","question":"1854年に日本がアメリカと結んだ条約を何といいますか。","choices":["日米和親条約","日米修好通商条約","下関条約","ポーツマス条約"],"answer":"日米和親条約","hint":"開国のきっかけとなった最初の条約です。","explanation":"1854年、日本はアメリカとの間に日米和親条約を結び、鎖国を終わらせました。"},
+  {"id":"S004","rank":"S","question_type":"multiple_choice","question":"1858年に結ばれた、貿易を開始するための不平等条約を何といいますか。","choices":["日米修好通商条約","日米和親条約","下関条約","日朝修好条規"],"answer":"日米修好通商条約","hint":"領事裁判権を認めた不平等条約です。","explanation":"1858年に結ばれた日米修好通商条約は、日本に不利な不平等条約でした。"},
+  {"id":"S005","rank":"S","question_type":"multiple_choice","question":"「天皇を尊び、外国人を追い払え」という考え方を何といいますか。","choices":["尊王攘夷","王政復古","殖産興業","文明開化"],"answer":"尊王攘夷","hint":"尊王＋攘夷の組み合わせです。","explanation":"尊王攘夷とは、天皇を中心に外国人を追い払おうとする考え方で、幕末に広まりました。"},
+  {"id":"S006","rank":"S","question_type":"multiple_choice","question":"1867年、徳川慶喜が政権を朝廷に返したことを何といいますか。","choices":["大政奉還","王政復古の大号令","廃藩置県","版籍奉還"],"answer":"大政奉還","hint":"徳川慶喜が政権を返した出来事です。","explanation":"1867年、15代将軍徳川慶喜が政権を朝廷に返上し、江戸幕府は終わりました。"},
+  {"id":"S007","rank":"S","question_type":"multiple_choice","question":"明治新政府が政治の基本方針として定めた文書を何といいますか。","choices":["五箇条の御誓文","大日本帝国憲法","教育勅語","帝国議会"],"answer":"五箇条の御誓文","hint":"五つの条文からなる新政府の基本方針です。","explanation":"五箇条の御誓文は、明治新政府が示した基本方針で、広く意見を聞くことなどが定められました。"},
+  {"id":"S008","rank":"S","question_type":"multiple_choice","question":"藩を廃止して県を置いた改革を何といいますか。","choices":["廃藩置県","版籍奉還","地租改正","学制"],"answer":"廃藩置県","hint":"藩→県に変えた改革です。","explanation":"1871年の廃藩置県により、藩が廃止されて県が置かれ、中央集権が強まりました。"},
+  {"id":"S009","rank":"S","question_type":"multiple_choice","question":"明治政府が産業を発展させるために進めた政策を何といいますか。","choices":["殖産興業","文明開化","地租改正","徴兵令"],"answer":"殖産興業","hint":"産業を育てる政策です。","explanation":"殖産興業とは、明治政府が近代産業を育てるために進めた政策です。"},
+  {"id":"S010","rank":"S","question_type":"multiple_choice","question":"群馬県に設立された、生糸をつくる官営の工場を何といいますか。","choices":["富岡製糸場","八幡製鉄所","大阪紡績会社","横須賀造船所"],"answer":"富岡製糸場","hint":"群馬県にある世界遺産です。","explanation":"1872年に群馬県に設立された富岡製糸場は、殖産興業の象徴的な工場です。"},
+  {"id":"S011","rank":"S","question_type":"multiple_choice","question":"西洋の文化や生活様式が広まったことを何といいますか。","choices":["文明開化","殖産興業","尊王攘夷","廃藩置県"],"answer":"文明開化","hint":"洋服・パン・ガス灯などが広まりました。","explanation":"文明開化とは、明治時代に西洋の文化や生活様式が日本に広まった動きです。"},
+  {"id":"S012","rank":"S","question_type":"multiple_choice","question":"板垣退助らが中心となって進めた、国会開設を求める運動を何といいますか。","choices":["自由民権運動","殖産興業","文明開化","徴兵令"],"answer":"自由民権運動","hint":"板垣退助が中心人物です。","explanation":"自由民権運動は、国会の開設や憲法の制定を求めた国民運動で、板垣退助が中心でした。"},
+  {"id":"S013","rank":"S","question_type":"multiple_choice","question":"1889年に発布された日本初の憲法を何といいますか。","choices":["大日本帝国憲法","日本国憲法","五箇条の御誓文","教育勅語"],"answer":"大日本帝国憲法","hint":"明治時代に作られた憲法です。","explanation":"1889年に発布された大日本帝国憲法は、天皇主権を定めたドイツの憲法を参考にしたものです。"},
+  {"id":"S014","rank":"S","question_type":"multiple_choice","question":"大日本帝国憲法のもとに設置された議会を何といいますか。","choices":["帝国議会","国会","元老院","太政官"],"answer":"帝国議会","hint":"貴族院と衆議院の二院制です。","explanation":"帝国議会は貴族院と衆議院からなり、1890年に初めて開かれました。"},
+  {"id":"S015","rank":"S","question_type":"multiple_choice","question":"1894年に起きた日本と清の戦争を何といいますか。","choices":["日清戦争","日露戦争","第一次世界大戦","西南戦争"],"answer":"日清戦争","hint":"1894年、朝鮮をめぐる戦争です。","explanation":"1894年に始まった日清戦争は、朝鮮をめぐる日本と清の対立が原因でした。"},
+  {"id":"S016","rank":"S","question_type":"multiple_choice","question":"日清戦争の講和条約を何といいますか。","choices":["下関条約","ポーツマス条約","ベルサイユ条約","日米和親条約"],"answer":"下関条約","hint":"山口県下関で結ばれた条約です。","explanation":"1895年に結ばれた下関条約で、日本は清から遼東半島・台湾などを得ました。"},
+  {"id":"S017","rank":"S","question_type":"multiple_choice","question":"ロシア・フランス・ドイツが遼東半島を清に返すよう日本に求めたことを何といいますか。","choices":["三国干渉","不平等条約","帝国主義","民族自決"],"answer":"三国干渉","hint":"三つの国が干渉してきました。","explanation":"下関条約後、ロシア・フランス・ドイツが圧力をかけ、日本は遼東半島を返還しました。"},
+  {"id":"S018","rank":"S","question_type":"multiple_choice","question":"1904年に起きた日本とロシアの戦争を何といいますか。","choices":["日露戦争","日清戦争","第一次世界大戦","西南戦争"],"answer":"日露戦争","hint":"1904年、満州・朝鮮をめぐる戦争です。","explanation":"1904年に始まった日露戦争は、満州・朝鮮をめぐる日本とロシアの対立が原因でした。"},
+  {"id":"S019","rank":"S","question_type":"multiple_choice","question":"日露戦争の講和条約を何といいますか。","choices":["ポーツマス条約","下関条約","ベルサイユ条約","日米和親条約"],"answer":"ポーツマス条約","hint":"アメリカのポーツマスで結ばれました。","explanation":"1905年にアメリカの仲介でポーツマス条約が結ばれ、日本はロシアから南満州の権益などを得ました。"},
+  {"id":"S020","rank":"S","question_type":"multiple_choice","question":"1910年に日本が朝鮮を植民地にしたことを何といいますか。","choices":["韓国併合","三国干渉","日朝修好条規","大政奉還"],"answer":"韓国併合","hint":"朝鮮が日本の植民地になりました。","explanation":"1910年の韓国併合により、朝鮮は日本の植民地となりました。"},
+  {"id":"S021","rank":"S","question_type":"multiple_choice","question":"1914年に始まった世界規模の戦争を何といいますか。","choices":["第一次世界大戦","第二次世界大戦","日露戦争","日清戦争"],"answer":"第一次世界大戦","hint":"1914年〜1918年の世界大戦です。","explanation":"1914年にサラエボ事件をきっかけに第一次世界大戦が始まりました。"},
+  {"id":"S022","rank":"S","question_type":"multiple_choice","question":"1917年にロシアで起きた革命を何といいますか。","choices":["ロシア革命","フランス革命","産業革命","明治維新"],"answer":"ロシア革命","hint":"レーニンが指導した革命です。","explanation":"1917年のロシア革命により、レーニン率いるボリシェヴィキが政権を握りました。"},
+  {"id":"S023","rank":"S","question_type":"multiple_choice","question":"第一次世界大戦の講和条約を何といいますか。","choices":["ベルサイユ条約","下関条約","ポーツマス条約","日米和親条約"],"answer":"ベルサイユ条約","hint":"パリ近郊で結ばれた条約です。","explanation":"1919年にベルサイユ条約が結ばれ、ドイツは多くの領土と賠償金を課されました。"},
+  {"id":"S024","rank":"S","question_type":"multiple_choice","question":"第一次世界大戦後に設立された国際平和機構を何といいますか。","choices":["国際連盟","国際連合","帝国議会","パリ条約"],"answer":"国際連盟","hint":"ウィルソン大統領が提唱しました。","explanation":"1920年に設立された国際連盟は、世界初の国際平和機構で、アメリカのウィルソン大統領が提唱しました。"},
+  {"id":"S025","rank":"S","question_type":"multiple_choice","question":"各民族が自分たちの政府を自分で決める権利を何といいますか。","choices":["民族自決","帝国主義","尊王攘夷","殖産興業"],"answer":"民族自決","hint":"自分たちのことは自分たちで決める権利です。","explanation":"民族自決とは、各民族が独立して自分たちの政府を決める権利のことです。"},
+  {"id":"S026","rank":"S","question_type":"multiple_choice","question":"イギリスで最初に起きた、機械による大量生産への変化を何といいますか。","choices":["産業革命","フランス革命","明治維新","ロシア革命"],"answer":"産業革命","hint":"蒸気機関が重要な役割を果たしました。","explanation":"18世紀後半にイギリスで始まった産業革命により、機械を使った大量生産が広まりました。"},
+  {"id":"S027","rank":"S","question_type":"multiple_choice","question":"1776年にイギリスから独立した国はどこですか。","choices":["アメリカ","フランス","ロシア","中国"],"answer":"アメリカ","hint":"独立宣言を出した国です。","explanation":"1776年にアメリカがイギリスから独立し、民主主義の国家が誕生しました。"},
+  {"id":"S028","rank":"S","question_type":"multiple_choice","question":"1789年にフランスで起きた市民による革命を何といいますか。","choices":["フランス革命","ロシア革命","産業革命","アメリカ独立戦争"],"answer":"フランス革命","hint":"自由・平等・友愛が合言葉でした。","explanation":"1789年のフランス革命により、王政が倒れ、市民が権利を勝ち取りました。"},
+  {"id":"S029","rank":"S","question_type":"multiple_choice","question":"フランス革命後に皇帝となり、ヨーロッパを支配した人物は誰ですか。","choices":["ナポレオン","ビスマルク","レーニン","ウィルソン"],"answer":"ナポレオン","hint":"フランス革命後に台頭した軍人・皇帝です。","explanation":"ナポレオンはフランス革命後に皇帝となり、ヨーロッパ各地に遠征しました。"},
+  {"id":"S030","rank":"S","question_type":"multiple_choice","question":"1840年にイギリスと清の間で起きた戦争を何といいますか。","choices":["アヘン戦争","日清戦争","日露戦争","第一次世界大戦"],"answer":"アヘン戦争","hint":"麻薬（アヘン）をめぐる戦争です。","explanation":"1840年のアヘン戦争でイギリスが清に勝利し、アジアへの欧米の進出が加速しました。"},
+  {"id":"S031","rank":"S","question_type":"multiple_choice","question":"明治政府が土地の税制を改めた改革を何といいますか。","choices":["地租改正","廃藩置県","学制","徴兵令"],"answer":"地租改正","hint":"地価の3%を現金で納めることになりました。","explanation":"地租改正により、税を米ではなく現金で納めるようになり、政府の財政が安定しました。"},
+  {"id":"S032","rank":"S","question_type":"multiple_choice","question":"明治政府が学校制度を整えるために出した法令を何といいますか。","choices":["学制","徴兵令","地租改正","五箇条の御誓文"],"answer":"学制","hint":"全国に学校を作るための法令です。","explanation":"1872年に出された学制により、全国に小学校が設置されました。"},
+  {"id":"S033","rank":"S","question_type":"multiple_choice","question":"明治政府が満20歳の男子に兵役の義務を課した法令を何といいますか。","choices":["徴兵令","学制","地租改正","廃藩置県"],"answer":"徴兵令","hint":"兵隊になる義務を課した法令です。","explanation":"1873年の徴兵令により、満20歳の男子は兵役の義務を負うことになりました。"},
+  {"id":"S034","rank":"S","question_type":"multiple_choice","question":"日本が中国（清）に対して出した、21項目の要求を何といいますか。","choices":["二十一か条の要求","三国干渉","韓国併合","大政奉還"],"answer":"二十一か条の要求","hint":"第一次世界大戦中に中国に出した要求です。","explanation":"第一次世界大戦中の1915年、日本は中国に二十一か条の要求を出し、権益の拡大を図りました。"},
+  {"id":"S035","rank":"S","question_type":"multiple_choice","question":"第一次世界大戦後の講和会議が開かれた都市はどこですか。","choices":["パリ","ベルリン","ロンドン","ウィーン"],"answer":"パリ","hint":"フランスの首都です。","explanation":"1919年にパリ講和会議が開かれ、ベルサイユ条約が結ばれました。"},
+  {"id":"S036","rank":"S","question_type":"multiple_choice","question":"大日本帝国憲法の作成に中心的な役割を果たした人物は誰ですか。","choices":["伊藤博文","板垣退助","西郷隆盛","大久保利通"],"answer":"伊藤博文","hint":"初代内閣総理大臣でもあります。","explanation":"伊藤博文はドイツの憲法を参考に大日本帝国憲法を作成し、初代内閣総理大臣となりました。"},
+  {"id":"S037","rank":"S","question_type":"multiple_choice","question":"王政復古の大号令とは何を宣言したものですか。","choices":["天皇中心の政治への回帰","幕府政治の継続","外国との友好","議会の設立"],"answer":"天皇中心の政治への回帰","hint":"天皇が政治の中心に戻ることを宣言しました。","explanation":"1867年の王政復古の大号令で、天皇中心の新政府樹立が宣言され、江戸幕府は終わりました。"},
+  {"id":"S038","rank":"S","question_type":"multiple_choice","question":"自由民権運動の中で結成された、国会開設を求める団体を何といいますか。","choices":["国会期成同盟","自由党","立憲改進党","帝国議会"],"answer":"国会期成同盟","hint":"国会開設を目指して結成された同盟です。","explanation":"1880年に結成された国会期成同盟は、国会の早期開設を政府に求めました。"},
+  {"id":"S039","rank":"S","question_type":"multiple_choice","question":"日清戦争で日本が清から得た島はどれですか。","choices":["台湾","沖縄","北海道","樺太"],"answer":"台湾","hint":"下関条約で得た島です。","explanation":"下関条約により、日本は清から台湾・遼東半島・澎湖諸島などを得ました。"},
+  {"id":"S040","rank":"S","question_type":"multiple_choice","question":"第一次世界大戦の直接のきっかけとなった事件を何といいますか。","choices":["サラエボ事件","ロシア革命","三国干渉","韓国併合"],"answer":"サラエボ事件","hint":"オーストリア皇太子が暗殺された事件です。","explanation":"1914年のサラエボ事件でオーストリア皇太子が暗殺され、第一次世界大戦が始まりました。"},
+  {"id":"A001","rank":"A","question_type":"fill_blank","question":"板垣退助らが国会開設を求めて進めた運動を（　　　）という。","choices":[],"answer":"自由民権運動","hint":"国民が政治参加を求めた運動です。","explanation":"自由民権運動は板垣退助らが中心となり、国会開設・憲法制定を求めた運動です。1880年には国会期成同盟も結成されました。"},
+  {"id":"A002","rank":"A","question_type":"fill_blank","question":"明治政府が近代産業を育てるために進めた政策を（　　　）という。","choices":[],"answer":"殖産興業","hint":"産業を興す政策です。","explanation":"殖産興業のもと、富岡製糸場などの官営工場が設立され、近代産業の基盤が作られました。"},
+  {"id":"A003","rank":"A","question_type":"fill_blank","question":"1872年に群馬県に設立された官営の生糸工場を（　　　）という。","choices":[],"answer":"富岡製糸場","hint":"現在は世界遺産に登録されています。","explanation":"富岡製糸場はフランスの技術を取り入れた官営工場で、日本の絹産業の発展に貢献しました。"},
+  {"id":"A004","rank":"A","question_type":"fill_blank","question":"1871年に藩を廃止して県を置いた改革を（　　　）という。","choices":[],"answer":"廃藩置県","hint":"藩→県に変えた改革です。","explanation":"廃藩置県により、旧藩主は東京に移住し、政府が派遣した県令が治めることになりました。"},
+  {"id":"A005","rank":"A","question_type":"fill_blank","question":"1889年に発布された日本初の憲法を（　　　）という。","choices":[],"answer":"大日本帝国憲法","hint":"天皇主権を定めた憲法です。","explanation":"大日本帝国憲法は天皇主権を定め、ドイツの憲法を参考に伊藤博文らが作成しました。"},
+  {"id":"A006","rank":"A","question_type":"fill_blank","question":"日清戦争の講和条約である（　　　）で、日本は台湾などを得た。","choices":[],"answer":"下関条約","hint":"山口県で結ばれた条約です。","explanation":"1895年の下関条約で、日本は清から台湾・遼東半島・賠償金などを得ましたが、三国干渉で遼東半島は返還しました。"},
+  {"id":"A007","rank":"A","question_type":"fill_blank","question":"日露戦争の講和条約を（　　　）という。","choices":[],"answer":"ポーツマス条約","hint":"アメリカで結ばれた条約です。","explanation":"1905年にアメリカのポーツマスで講和条約が結ばれ、日本は南満州の権益などを得ましたが賠償金は得られませんでした。"},
+  {"id":"A008","rank":"A","question_type":"fill_blank","question":"第一次世界大戦後のパリ講和会議で結ばれた条約を（　　　）という。","choices":[],"answer":"ベルサイユ条約","hint":"ドイツに厳しい内容の条約です。","explanation":"ベルサイユ条約でドイツは多くの領土を失い、巨額の賠償金を課され、軍備も制限されました。"},
+  {"id":"A009","rank":"A","question_type":"fill_blank","question":"1920年に設立された世界初の国際平和機構を（　　　）という。","choices":[],"answer":"国際連盟","hint":"ウィルソン大統領が提唱しました。","explanation":"国際連盟はウィルソン大統領の提唱で設立されましたが、提唱したアメリカ自身は議会の反対で加盟しませんでした。"},
+  {"id":"A010","rank":"A","question_type":"fill_blank","question":"各民族が自分たちの政府を自分で決める原則を（　　　）という。","choices":[],"answer":"民族自決","hint":"ウィルソン大統領が唱えました。","explanation":"民族自決の原則はウィルソン大統領が唱え、第一次世界大戦後の独立運動に影響を与えました。"},
+  {"id":"A011","rank":"A","question_type":"fill_blank","question":"ロシア・フランス・ドイツが遼東半島の返還を求めてきたことを（　　　）という。","choices":[],"answer":"三国干渉","hint":"三つの国が干渉した出来事です。","explanation":"三国干渉により日本は遼東半島を返還せざるを得ず、国民はロシアへの反感を強めました。"},
+  {"id":"A012","rank":"A","question_type":"fill_blank","question":"明治時代に西洋の文化や生活様式が広まったことを（　　　）という。","choices":[],"answer":"文明開化","hint":"洋服やガス灯が広まりました。","explanation":"文明開化により、洋服・洋食・れんが造りの建物・ガス灯などが普及し、日本の生活が変わりました。"},
+  {"id":"A013","rank":"A","question_type":"fill_blank","question":"明治政府が出した、全国に学校を設置するための法令を（　　　）という。","choices":[],"answer":"学制","hint":"1872年に出された教育の法令です。","explanation":"1872年の学制により全国に小学校が設置され、身分・性別に関わらず教育を受けることが目指されました。"},
+  {"id":"A014","rank":"A","question_type":"fill_blank","question":"明治政府が出した、男子に兵役義務を課す法令を（　　　）という。","choices":[],"answer":"徴兵令","hint":"20歳になったら兵役につく義務です。","explanation":"1873年の徴兵令により、武士でない農民なども兵士となる近代的な軍隊が作られました。"},
+  {"id":"A015","rank":"A","question_type":"fill_blank","question":"明治政府の税制改革で、地価の3%を現金で納める制度を（　　　）という。","choices":[],"answer":"地租改正","hint":"土地の価格をもとに税を計算しました。","explanation":"地租改正により安定した税収が確保され、明治政府の財政基盤が整いました。"},
+  {"id":"A016","rank":"A","question_type":"fill_blank","question":"1910年に日本が朝鮮を支配下に置いたことを（　　　）という。","choices":[],"answer":"韓国併合","hint":"朝鮮が日本に組み込まれました。","explanation":"韓国併合後、朝鮮は植民地として支配され、土地の調査や朝鮮語教育の制限などが行われました。"},
+  {"id":"A017","rank":"A","question_type":"fill_blank","question":"第一次世界大戦中の1915年、日本が中国に出した要求を（　　　）という。","choices":[],"answer":"二十一か条の要求","hint":"21項目の要求です。","explanation":"二十一か条の要求は中国の主権を侵害するものであり、中国国民の強い反感を招きました。"},
+  {"id":"A018","rank":"A","question_type":"fill_blank","question":"1917年にレーニンが指導して起きた革命を（　　　）という。","choices":[],"answer":"ロシア革命","hint":"社会主義政権が誕生しました。","explanation":"ロシア革命により世界初の社会主義政権が誕生し、ロシアは第一次世界大戦から離脱しました。"},
+  {"id":"A019","rank":"A","question_type":"multiple_choice","question":"日本が日露戦争に勝てた理由として最も重要なものはどれですか。","choices":["イギリスと同盟を結んでいた","アメリカから多くの軍艦を買った","ロシアが内部で革命を起こしていた","中国が支援してくれた"],"answer":"イギリスと同盟を結んでいた","hint":"1902年に結んだ同盟が助けになりました。","explanation":"日本は1902年にイギリスと日英同盟を結び、外交的に有利な立場でロシアと戦いました。"},
+  {"id":"A020","rank":"A","question_type":"fill_blank","question":"帝国主義とは、強国が軍事力で（　　　）を広げようとする政策である。","choices":[],"answer":"植民地","hint":"弱い国を支配して領土を広げることです。","explanation":"19世紀後半からヨーロッパ列強はアジア・アフリカを植民地化し、帝国主義的な競争が激化しました。"},
+  {"id":"A021","rank":"A","question_type":"fill_blank","question":"明治政府が1868年に示した政治の基本方針を（　　　）という。","choices":[],"answer":"五箇条の御誓文","hint":"五つの条文からなります。","explanation":"五箇条の御誓文は「広く会議を開き、万機公論に決すべし」など、新政府の基本方針を示しました。"},
+  {"id":"A022","rank":"A","question_type":"fill_blank","question":"幕末の「天皇を尊び、外国を排除する」という考えを（　　　）という。","choices":[],"answer":"尊王攘夷","hint":"尊王と攘夷を合わせた言葉です。","explanation":"尊王攘夷運動は薩摩藩や長州藩などで盛んで、やがて倒幕運動につながりました。"},
+  {"id":"A023","rank":"A","question_type":"fill_blank","question":"1867年に徳川慶喜が政権を朝廷に返したことを（　　　）という。","choices":[],"answer":"大政奉還","hint":"幕府が終わるきっかけになりました。","explanation":"大政奉還により江戸幕府は終わりを告げ、その後王政復古の大号令で新政府が樹立されました。"},
+  {"id":"A024","rank":"A","question_type":"fill_blank","question":"1894年に起きた日本と清の戦争を（　　　）という。","choices":[],"answer":"日清戦争","hint":"朝鮮をめぐる争いが原因です。","explanation":"日清戦争は朝鮮の支配権をめぐって起きた戦争で、日本が勝利し東アジアの主導権を握りました。"},
+  {"id":"A025","rank":"A","question_type":"fill_blank","question":"1904年に起きた日本とロシアの戦争を（　　　）という。","choices":[],"answer":"日露戦争","hint":"満州・朝鮮をめぐる戦争です。","explanation":"日露戦争は多くの犠牲者を出しましたが、日本の勝利はアジア各地の民族運動に影響を与えました。"},
+  {"id":"A026","rank":"A","question_type":"multiple_choice","question":"国際連盟の常任理事国に含まれなかった国はどれですか。","choices":["アメリカ","イギリス","フランス","日本"],"answer":"アメリカ","hint":"提唱したのに加盟しなかった国です。","explanation":"国際連盟を提唱したアメリカは、議会の反対により加盟しませんでした。これが国際連盟の弱点となりました。"},
+  {"id":"A027","rank":"A","question_type":"multiple_choice","question":"第一次世界大戦が始まった年はいつですか。","choices":["1914年","1904年","1919年","1920年"],"answer":"1914年","hint":"サラエボ事件がきっかけです。","explanation":"第一次世界大戦は1914年から1918年まで続き、多くの国が参加する総力戦となりました。"},
+  {"id":"A028","rank":"A","question_type":"multiple_choice","question":"産業革命が最初に起きた国はどこですか。","choices":["イギリス","フランス","ドイツ","アメリカ"],"answer":"イギリス","hint":"蒸気機関を使った工業化が始まった国です。","explanation":"18世紀後半にイギリスで始まった産業革命は、蒸気機関の発明により工業生産を大きく変えました。"},
+  {"id":"A029","rank":"A","question_type":"fill_blank","question":"アヘン戦争で清がイギリスに敗れたことは、日本に（　　　）の必要性を強く意識させた。","choices":[],"answer":"開国（または近代化）","hint":"外国の圧力に対応するためです。","explanation":"清がアヘン戦争で敗北したことは、日本の知識人に欧米列強の強さと開国・近代化の必要性を認識させました。"},
+  {"id":"A030","rank":"A","question_type":"fill_blank","question":"日露戦争後のポーツマス条約で日本が得た、南満州の鉄道の権利などを（　　　）権益という。","choices":[],"answer":"南満州","hint":"満州の南側の権益です。","explanation":"ポーツマス条約で日本は南満州の鉄道利権・旅順・大連の租借権などを得て、満州への進出を強めました。"},
+  {"id":"B001","rank":"B","question_type":"text_input","question":"幕府が日米修好通商条約に定めた「治外法権（領事裁判権）」とはどのような権利ですか。簡単に説明してください。","choices":[],"answer":"外国人が日本で罪を犯しても日本の法律で裁けない権利","hint":"外国人を日本の法律で裁けないことです。","explanation":"治外法権とは、外国人が日本で罪を犯しても日本の裁判所ではなく相手国の領事が裁く権利です。これは日本にとって非常に不平等な条件でした。"},
+  {"id":"B002","rank":"B","question_type":"short_answer","question":"明治政府が廃藩置県を行った目的を、「中央集権」という言葉を使って説明してください。","choices":[],"answer":"藩を廃止することで、政府が全国を直接支配する中央集権国家を作るため","hint":"政府が全国を統一して支配するためです。","explanation":"廃藩置県により地方の権力が政府に集中し、中央集権的な近代国家の基盤が整いました。旧藩主の力を弱め、全国統一の政策を実施できるようにしました。"},
+  {"id":"B003","rank":"B","question_type":"short_answer","question":"地租改正によって農民の生活にどのような影響がありましたか。","choices":[],"answer":"豊作でも不作でも一定額の税を現金で納める必要があり、生活が苦しくなった農民もいた","hint":"現金で納める必要があったため困った農民もいます。","explanation":"地租改正で税が現金払いになったため、農民は必ず現金を用意する必要がありました。凶作でも税額は変わらず、土地を失う農民も出ました。"},
+  {"id":"B004","rank":"B","question_type":"short_answer","question":"自由民権運動が起きた背景を説明してください。","choices":[],"answer":"明治政府の政治が一部の人に独占されており、国民が政治に参加できなかったため","hint":"国民が政治参加を求めた背景があります。","explanation":"明治政府は薩摩・長州出身者が中心で、藩閥政治と批判されました。板垣退助らは国民も政治に参加できる国会の開設を求めました。"},
+  {"id":"B005","rank":"B","question_type":"short_answer","question":"大日本帝国憲法がドイツの憲法を参考にした理由は何ですか。","choices":[],"answer":"天皇主権を維持しながら議会制度を取り入れることができたから","hint":"天皇の権限を強く保ちたかったためです。","explanation":"フランスやイギリスの憲法は主権が国民にあるため、天皇主権を重視する明治政府はドイツの憲法を参考にしました。"},
+  {"id":"B006","rank":"B","question_type":"short_answer","question":"三国干渉後、日本国民はなぜロシアへの対抗心を強めましたか。","choices":[],"answer":"戦争で勝ち取った遼東半島をロシアの圧力で返還させられたから","hint":"せっかく得た土地を返さされたからです。","explanation":"日清戦争で得た遼東半島をロシアなどの干渉で返還させられた日本国民は、臥薪嘗胆（がしんしょうたん）をスローガンにロシアへの対抗心を高めました。"},
+  {"id":"B007","rank":"B","question_type":"short_answer","question":"日露戦争に勝利したことが、アジアの人々に与えた影響を説明してください。","choices":[],"answer":"アジアの国がヨーロッパの大国に勝てることを示し、各地の民族運動や独立運動に勇気を与えた","hint":"有色人種がヨーロッパ列強に勝った初めての出来事でした。","explanation":"日露戦争での日本の勝利は、アジア・アフリカの植民地や半植民地の人々に大きな希望を与え、各地の民族独立運動を刺激しました。"},
+  {"id":"B008","rank":"B","question_type":"short_answer","question":"第一次世界大戦が「総力戦」と呼ばれる理由を説明してください。","choices":[],"answer":"軍人だけでなく、国民全体が生産・輸送など戦争のために動員されたから","hint":"国全体を挙げて戦う戦争でした。","explanation":"第一次世界大戦では国家の経済・産業・国民すべてを戦争に動員する総力戦となり、これまでの戦争とは比較にならない規模の犠牲者が出ました。"},
+  {"id":"B009","rank":"B","question_type":"short_answer","question":"国際連盟の弱点を二つ挙げてください。","choices":[],"answer":"アメリカが加盟しなかったこと、制裁手段が経済制裁のみで軍事力がなかったこと","hint":"大国の不参加と制裁力の弱さです。","explanation":"国際連盟は提唱国のアメリカが不参加で、ソ連・ドイツも当初加盟せず大国が欠けました。また軍事的制裁手段を持たないため、実効性が弱い機関となりました。"},
+  {"id":"B010","rank":"B","question_type":"short_answer","question":"民族自決の原則は、どの地域の人々には適用されませんでしたか。その理由も含めて説明してください。","choices":[],"answer":"アジアやアフリカなど植民地の人々には適用されず、主にヨーロッパの民族に限られた","hint":"植民地を持つ列強の都合が優先されました。","explanation":"民族自決の原則は主にヨーロッパ内での適用にとどまり、列強の植民地であるアジア・アフリカの人々には適用されませんでした。これが植民地の人々の失望と民族運動の激化につながりました。"},
+  {"id":"B011","rank":"B","question_type":"text_input","question":"富岡製糸場はどこの国の技術を取り入れて設立されましたか。","choices":[],"answer":"フランス","hint":"ヨーロッパの国です。","explanation":"富岡製糸場はフランスの技術者ブリュナを招き、フランスの技術を取り入れて設立されました。"},
+  {"id":"B012","rank":"B","question_type":"text_input","question":"日米修好通商条約に含まれた、日本に不利な二つの内容を答えてください。","choices":[],"answer":"治外法権（領事裁判権）と関税自主権がないこと","hint":"外国人を裁けない権利と、税率を自分で決められないことです。","explanation":"日米修好通商条約は、外国人を日本の法律で裁けない治外法権と、輸入品に自由に関税をかけられない関税自主権の欠如という二つの不平等条件を含んでいました。"},
+  {"id":"B013","rank":"B","question_type":"short_answer","question":"殖産興業政策の目的を、「欧米列強」という言葉を使って説明してください。","choices":[],"answer":"欧米列強に追いつくため、政府が主導して近代的な産業や技術を育成すること","hint":"欧米に追いつき追い越すことが目標でした。","explanation":"明治政府は欧米列強に対抗できる国力をつけるため、官営工場の設立や外国人技術者の招聘などで積極的に近代産業を育成しました。"},
+  {"id":"B014","rank":"B","question_type":"short_answer","question":"二十一か条の要求が中国に与えた影響を説明してください。","choices":[],"answer":"中国国民の日本への反感が高まり、反日運動が起きた","hint":"中国の主権を侵害する内容だったためです。","explanation":"二十一か条の要求は中国の主権と独立を脅かすものとして中国国民の強い反発を招き、五・四運動などの民族運動につながりました。"},
+  {"id":"B015","rank":"B","question_type":"short_answer","question":"フランス革命がヨーロッパ全体に与えた影響を説明してください。","choices":[],"answer":"自由・平等の思想が広まり、各国の市民が王政や貴族支配に対して立ち上がるきっかけになった","hint":"革命の思想が他の国にも広がりました。","explanation":"フランス革命で示された自由・平等・国民主権の考えはヨーロッパ各地に広まり、その後の市民革命や民族運動に大きな影響を与えました。"},
+  {"id":"B016","rank":"B","question_type":"text_input","question":"日清戦争で日本が勝利した後、下関条約で日本が得た賠償金はおよそ何億円でしたか。（ヒント：3億両＝当時の日本円で約3億円以上）","choices":[],"answer":"約2億両（約3億円以上）","hint":"当時の日本の国家予算の数年分でした。","explanation":"下関条約で日本は清から約2億両の賠償金を得ました。この資金は八幡製鉄所の建設など日本の近代化に活用されました。"},
+  {"id":"B017","rank":"B","question_type":"short_answer","question":"韓国併合後、日本が朝鮮で行った支配の内容を二つ挙げてください。","choices":[],"answer":"土地調査事業（土地を奪う）・朝鮮語教育の制限・日本語教育の強制など","hint":"土地と言語・文化への支配です。","explanation":"韓国併合後、日本は土地調査事業で多くの農民の土地を奪い、学校での朝鮮語教育を制限し日本語教育を強制するなど、朝鮮の文化や権利を抑圧しました。"},
+  {"id":"B018","rank":"B","question_type":"short_answer","question":"産業革命により、社会にどのような問題が生まれましたか。","choices":[],"answer":"工場での長時間労働・低賃金・児童労働など労働者の貧困問題が生まれた","hint":"労働者が苦しい状況に追い込まれました。","explanation":"産業革命により工場での大量生産が可能になりましたが、一方で労働者は劣悪な環境で長時間働かされ、貧富の差が拡大しました。これが社会主義思想の広まりにつながりました。"},
+  {"id":"B019","rank":"B","question_type":"short_answer","question":"ロシア革命が第一次世界大戦に与えた影響を説明してください。","choices":[],"answer":"社会主義政権が成立したロシアが戦争から離脱し、戦線の状況が変化した","hint":"ロシアが戦争をやめたことが影響しました。","explanation":"ロシア革命で誕生した社会主義政権は即時停戦を求め、1918年にドイツと単独講和を結んで戦線から離脱しました。これにより西部戦線にドイツが集中できるようになりました。"},
+  {"id":"B020","rank":"B","question_type":"short_answer","question":"パリ講和会議での日本の立場と結果について説明してください。","choices":[],"answer":"日本は戦勝国として参加したが、人種差別撤廃の提案は否決され、山東の権益獲得はできた","hint":"戦勝国として参加しましたが、すべての要求は通りませんでした。","explanation":"パリ講和会議で日本は人種差別撤廃条項の採択を提案しましたが否決されました。一方、中国のドイツ権益（山東省）の継承は認められ、中国の反発を招きました。"}
+]
+;
+
+var state={
+  name:"",rank:"S",
+  questions:[],qIndex:0,score:0,answered:false,
+  wrongIds:[],progress:{},
+  examMode:false,wrongOnly:false
+};
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function startApp(){
+  var name=document.getElementById('input-name').value.trim();
+  if(!name){alert('お名前を入力してください');return;}
+  state.name=name;
+  var saved=localStorage.getItem('shakaiApp_'+name);
+  if(saved){try{state.progress=JSON.parse(saved);}catch(e){state.progress={};}}
+  state.wrongIds=state.progress.wrongIds||[];
+  document.getElementById('user-chip').textContent='👤 '+name;
+  updateRankScreen();
+  showScreen('screen-rank');
+}
+
+function saveProgress(){
+  state.progress.wrongIds=state.wrongIds;
+  localStorage.setItem('shakaiApp_'+state.name,JSON.stringify(state.progress));
+}
+
+function getClearedRanks(){return state.progress.clearedRanks||[];}
+
+function updateRankScreen(){
+  var cleared=getClearedRanks();
+  var ranks=['S','A','B'];
+  ranks.forEach(function(r,i){
+    var el=document.getElementById('rc-'+r);
+    var st=document.getElementById('rs-'+r);
+    el.classList.remove('locked','cleared');
+    if(cleared.indexOf(r)>=0){
+      el.classList.add('cleared');
+      st.textContent='クリア済';st.className='rank-status st-clear';
+    } else if(i>0 && cleared.indexOf(ranks[i-1])<0){
+      el.classList.add('locked');
+      var msgs=['','Sクリアで解放','Aクリアで解放'];
+      st.textContent=msgs[i];st.className='rank-status st-lock';
+    } else {
+      st.textContent='挑戦中';st.className='rank-status st-doing';
+    }
+  });
+  var sCleared=cleared.indexOf('S')>=0;
+  document.getElementById('exam-banner').className='exam-banner'+(sCleared?' show':'');
+  document.getElementById('exam-btn').style.display=sCleared?'block':'none';
+  document.getElementById('wrong-btn').style.display=state.wrongIds.length>0?'block':'none';
+}
+
+function selectRank(rank){
+  var cleared=getClearedRanks();
+  var ranks=['S','A','B'];
+  var idx=ranks.indexOf(rank);
+  if(idx>0 && cleared.indexOf(ranks[idx-1])<0)return;
+  state.rank=rank;
+  state.examMode=false;state.wrongOnly=false;
+  var qs=DB.filter(function(q){return q.rank===rank;}).sort(function(){return Math.random()-0.5;});
+  startQuizWith(qs);
+}
+
+function startExamMode(){
+  state.examMode=true;state.wrongOnly=false;
+  var qs=DB.filter(function(q){
+    return q.rank==='S' && (q.question_type==='text_input'||q.question_type==='short_answer'||q.question_type==='fill_blank');
+  }).sort(function(){return Math.random()-0.5;});
+  startQuizWith(qs);
+}
+
+function startWrongOnlyQuiz(){
+  state.wrongOnly=true;state.examMode=false;
+  var ids=state.wrongIds;
+  var qs=DB.filter(function(q){return ids.indexOf(q.id)>=0;}).sort(function(){return Math.random()-0.5;});
+  if(qs.length===0){alert('間違えた問題がありません');return;}
+  startQuizWith(qs);
+}
+
+function startQuizWith(qs){
+  // 間違えた問題を先頭に
+  var wrongIds=state.wrongIds;
+  qs.sort(function(a,b){
+    var aw=wrongIds.indexOf(a.id)>=0?0:1;
+    var bw=wrongIds.indexOf(b.id)>=0?0:1;
+    return aw-bw||Math.random()-0.5;
+  });
+  // 最大15問
+  state.questions=qs.slice(0,15);
+  state.qIndex=0;state.score=0;state.answered=false;
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q=state.questions[state.qIndex];
+  var total=state.questions.length;
+  document.getElementById('q-counter').textContent=(state.qIndex+1)+'/'+total;
+  document.getElementById('q-progress').style.width=Math.round((state.qIndex/total)*100)+'%';
+  document.getElementById('q-feedback').className='feedback';
+  document.getElementById('q-explanation').className='explanation-box';
+  document.getElementById('q-next-btn').style.display='none';
+  document.getElementById('hint-box').className='hint-box';
+  document.getElementById('hint-box').textContent=q.hint||'';
+  state.answered=false;
+
+  // ランクバッジ
+  var rb=document.getElementById('q-rank-badge');
+  rb.textContent=q.rank+'ランク';rb.className='q-rank-badge qr-'+q.rank;
+
+  // 問題タイプバッジ
+  var tb=document.getElementById('q-type-badge');
+  var typeMap={multiple_choice:{label:'4択',cls:'qt-mc'},fill_blank:{label:'穴埋め',cls:'qt-fb'},text_input:{label:'入力',cls:'qt-ti'},short_answer:{label:'記述',cls:'qt-sa'}};
+  var t=typeMap[q.question_type]||{label:'問題',cls:'qt-mc'};
+  tb.textContent=t.label;tb.className='q-type-badge '+t.cls;
+
+  var qt=q.question_type;
+  if(qt==='multiple_choice')renderMC(q);
+  else if(qt==='fill_blank')renderFB(q);
+  else renderInput(q);
+}
+
+function renderMC(q){
+  var shuffled=q.choices.slice().sort(function(){return Math.random()-0.5;});
+  document.getElementById('q-content').innerHTML=
+    '<div class="q-text">'+q.question+'</div>'+
+    '<div class="choices" id="choices-wrap"></div>';
+  var wrap=document.getElementById('choices-wrap');
+  shuffled.forEach(function(c){
+    var btn=document.createElement('button');
+    btn.className='choice-btn';btn.textContent=c;
+    btn.addEventListener('click',function(){checkMC(btn,c,q);});
+    wrap.appendChild(btn);
+  });
+}
+
+function checkMC(btn,chosen,q){
+  if(state.answered)return;
+  state.answered=true;
+  document.querySelectorAll('.choice-btn').forEach(function(b){b.disabled=true;});
+  if(chosen===q.answer){
+    btn.classList.add('correct');state.score++;
+    removeWrong(q.id);
+    showFeedback(true,'✅ 正解！');
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.choice-btn').forEach(function(b){if(b.textContent===q.answer)b.classList.add('correct');});
+    addWrong(q.id);
+    showFeedback(false,'❌ 不正解。正解は「'+q.answer+'」');
+  }
+  showExplanation(q.explanation);
+  document.getElementById('q-next-btn').style.display='block';
+}
+
+function renderFB(q){
+  document.getElementById('q-content').innerHTML=
+    '<div class="q-text">'+q.question+'</div>'+
+    '<div class="input-wrap">'+
+    '<input type="text" id="ans-input" placeholder="答えを入力..." autocomplete="off">'+
+    '<button class="btn btn-blue" onclick="checkInput()" style="margin-top:8px">答え合わせ</button>'+
+    '</div>';
+  setTimeout(function(){var el=document.getElementById('ans-input');if(el)el.focus();},100);
+}
+
+function renderInput(q){
+  document.getElementById('q-content').innerHTML=
+    '<div class="q-text">'+q.question+'</div>'+
+    '<div style="font-size:12px;color:var(--text3);margin-bottom:10px">自分の言葉で答えてください</div>'+
+    '<div class="input-wrap">'+
+    '<input type="text" id="ans-input" placeholder="答えを入力..." autocomplete="off">'+
+    '</div>'+
+    '<button class="btn btn-blue" onclick="checkInput()">答え合わせ</button>';
+  setTimeout(function(){var el=document.getElementById('ans-input');if(el)el.focus();},100);
+}
+
+function checkInput(){
+  if(state.answered)return;
+  var q=state.questions[state.qIndex];
+  var val=document.getElementById('ans-input').value.trim();
+  state.answered=true;
+  var correct=q.answer;
+  var norm=function(s){return s.toLowerCase().replace(/[　\s・、。]/g,'');};
+
+  // 短答・入力は模範解答を表示して自己採点
+  if(q.question_type==='short_answer'||q.question_type==='text_input'){
+    showFeedback(null,'📝 模範解答：\n'+correct+'\n\n自分の答えと比べてみましょう。');
+    showExplanation(q.explanation);
+    // 自己採点ボタン
+    var fb=document.getElementById('q-feedback');
+    fb.innerHTML+='\n\n';
+    var okBtn=document.createElement('button');
+    okBtn.className='btn btn-blue btn-sm';okBtn.textContent='✅ 合っていた';okBtn.style.marginRight='8px';okBtn.style.marginTop='8px';
+    okBtn.addEventListener('click',function(){state.score++;removeWrong(q.id);document.getElementById('q-next-btn').style.display='block';okBtn.disabled=true;ngBtn.disabled=true;});
+    var ngBtn=document.createElement('button');
+    ngBtn.className='btn btn-sm';ngBtn.textContent='❌ 違った';ngBtn.style.marginTop='8px';
+    ngBtn.addEventListener('click',function(){addWrong(q.id);document.getElementById('q-next-btn').style.display='block';okBtn.disabled=true;ngBtn.disabled=true;});
+    fb.appendChild(okBtn);fb.appendChild(ngBtn);
+  } else {
+    // 穴埋め：正規化して比較
+    if(norm(val)===norm(correct)){
+      state.score++;removeWrong(q.id);showFeedback(true,'✅ 正解！');
+    } else {
+      addWrong(q.id);showFeedback(false,'❌ 不正解。正解は「'+correct+'」');
+    }
+    showExplanation(q.explanation);
+    document.getElementById('q-next-btn').style.display='block';
+  }
+}
+
+function showFeedback(ok,msg){
+  var el=document.getElementById('q-feedback');
+  el.textContent=msg;
+  if(ok===true)el.className='feedback show fb-ok';
+  else if(ok===false)el.className='feedback show fb-ng';
+  else el.className='feedback show';el.style.background='var(--yellow-lt)';el.style.color='#78350f';
+}
+
+function showExplanation(exp){
+  if(!exp)return;
+  var el=document.getElementById('q-explanation');
+  el.textContent='📖 解説：'+exp;el.className='explanation-box show';
+}
+
+function toggleHint(){
+  var el=document.getElementById('hint-box');
+  el.className=el.classList.contains('show')?'hint-box':'hint-box show';
+}
+
+function addWrong(id){if(state.wrongIds.indexOf(id)<0)state.wrongIds.push(id);}
+function removeWrong(id){state.wrongIds=state.wrongIds.filter(function(x){return x!==id;});}
+
+function nextQuestion(){
+  state.qIndex++;
+  if(state.qIndex>=state.questions.length)showResult();
+  else renderQuestion();
+}
+
+function showResult(){
+  var total=state.questions.length;
+  var pct=Math.round(state.score/total*100);
+  var cleared=pct>=80;
+  var mode=state.examMode?'テスト直前モード':(state.wrongOnly?'復習モード':state.rank+'ランク');
+  document.getElementById('res-tag').textContent=mode+' 結果';
+  document.getElementById('res-score').textContent=state.score+'/'+total;
+  document.getElementById('res-pct').textContent='正答率 '+pct+'%';
+
+  var msg=document.getElementById('res-msg');
+  if(cleared&&!state.examMode&&!state.wrongOnly){
+    msg.className='result-msg show msg-clear';
+    msg.textContent='🎉 クリア！';
+    var cr=getClearedRanks();
+    if(cr.indexOf(state.rank)<0){cr.push(state.rank);state.progress.clearedRanks=cr;}
+  } else if(!cleared){
+    msg.className='result-msg show msg-retry';
+    msg.textContent='80%以上でクリア！もう一度挑戦しよう。';
+  } else {
+    msg.style.display='none';
+  }
+
+  // 間違えた問題リスト
+  var wrongsInSession=state.questions.filter(function(q){return state.wrongIds.indexOf(q.id)>=0;});
+  var wl=document.getElementById('res-wrongs');
+  wl.innerHTML='';
+  if(wrongsInSession.length>0){
+    var title=document.createElement('div');
+    title.style.cssText='font-size:12px;font-weight:700;color:var(--red);margin-bottom:6px';
+    title.textContent='❌ 間違えた問題（'+wrongsInSession.length+'問）';
+    wl.appendChild(title);
+    wrongsInSession.slice(0,5).forEach(function(q){
+      var d=document.createElement('div');
+      d.className='wrong-item';
+      d.textContent=q.question.length>40?q.question.slice(0,40)+'…':q.question;
+      wl.appendChild(d);
+    });
+  }
+
+  saveProgress();
+  updateRankScreen();
+  sendDiscord(pct,cleared,mode);
+  showScreen('screen-result');
+}
+
+function showWrongList(){
+  var ids=state.wrongIds;
+  var qs=DB.filter(function(q){return ids.indexOf(q.id)>=0;});
+  var wrap=document.getElementById('wrong-list-content');
+  wrap.innerHTML='';
+  if(qs.length===0){
+    wrap.innerHTML='<div style="color:var(--text2);font-size:14px">間違えた問題はありません！</div>';
+    document.getElementById('wrong-quiz-btn').style.display='none';
+  } else {
+    document.getElementById('wrong-quiz-btn').style.display='block';
+    qs.forEach(function(q){
+      var d=document.createElement('div');
+      d.className='wrong-review-item';
+      d.innerHTML='<div class="wrong-q">'+q.question+'</div><div class="wrong-a">正解：'+q.answer+'</div>';
+      wrap.appendChild(d);
+    });
+  }
+  showScreen('screen-wrong');
+}
+
+function retryQuiz(){
+  if(state.examMode)startExamMode();
+  else if(state.wrongOnly)startWrongOnlyQuiz();
+  else selectRank(state.rank);
+}
+
+function sendDiscord(pct,cleared,mode){
+  var body='📝 **'+state.name+'** さんが挑戦しました\n'+
+    '教科：社会（歴史）　モード：'+mode+'\n'+
+    '結果：'+state.score+'/'+state.questions.length+'（'+pct+'%）'+
+    (cleared?'\n✅ クリア！':'');
+  fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:body})})
+  .then(function(r){document.getElementById('notify-status').textContent=r.ok?'先生に結果を通知しました 📨':'';})
+  .catch(function(){});
+}
+
+document.getElementById('input-name').addEventListener('keydown',function(e){if(e.key==='Enter')startApp();});
+</script>
+</body>
+</html>
