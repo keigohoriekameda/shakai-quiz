@@ -147,6 +147,11 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 
 /* 間違いリスト画面 */
 .wrong-review-item{padding:10px 14px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;font-size:13px;line-height:1.6}
+.range-card{border:2px solid var(--border);border-radius:10px;padding:1rem 1.25rem;cursor:pointer;background:var(--card);transition:all 0.15s}
+.range-card:hover{border-color:var(--blue);background:var(--blue-lt)}
+.range-card.selected{border-color:var(--blue);background:var(--blue-lt)}
+.range-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}
+.range-sub{font-size:12px;color:var(--text2)}
 .wrong-q{font-weight:600;color:var(--text);margin-bottom:3px}
 .wrong-a{color:var(--green);font-size:12px}
 </style>
@@ -159,11 +164,21 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
   <div class="hd">
     <div class="hd-title">中3社会 定期テスト対策</div>
     <div class="hd-sub">松陰塾 宮前平校</div>
-    <div class="hd-badge">歴史｜近代〜第一次世界大戦</div>
   </div>
   <div class="card">
     <label class="field-label">お名前</label>
     <input type="text" id="input-name" placeholder="例：田中たろう" autocomplete="off" style="margin-bottom:1rem">
+    <label class="field-label">テスト範囲を選んでください</label>
+    <div style="display:grid;gap:8px;margin-bottom:1rem">
+      <div class="range-card" id="range-1" onclick="selectRange(1)">
+        <div class="range-name">📚 近代〜第一次世界大戦</div>
+        <div class="range-sub">産業革命・開国・明治維新・日清日露・WWI</div>
+      </div>
+      <div class="range-card" id="range-2" onclick="selectRange(2)">
+        <div class="range-name">📚 第二次世界大戦〜戦後改革</div>
+        <div class="range-sub">太平洋戦争・終戦・GHQ・日本国憲法・冷戦</div>
+      </div>
+    </div>
     <button class="btn btn-blue" onclick="startApp()">スタート</button>
   </div>
 </div>
@@ -246,7 +261,7 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 <script>
 var WEBHOOK="https://discordapp.com/api/webhooks/1512371851567829055/iK62fOT9C56UJ_HbL7xWMJ8F6ECAoKmSAl98rMYzv-pcS20Lr9iUVWr6knfxm_XGpS0e";
 
-var DB=
+var DB_1=
 [
   {"id":"S001","rank":"S","question_type":"multiple_choice","question":"1853年、黒船で日本に来航し、開国を求めたアメリカの使節は誰ですか。","choices":["ペリー","ハリス","マッカーサー","リンカーン"],"answer":"ペリー","hint":"黒船で浦賀に来た人物です。","explanation":"1853年、アメリカのペリーが浦賀に来航し、日本に開国を求めました。"},
   {"id":"S002","rank":"S","question_type":"multiple_choice","question":"ペリーが来航した場所はどこですか。","choices":["浦賀","長崎","函館","横浜"],"answer":"浦賀","hint":"神奈川県にある港です。","explanation":"ペリーは神奈川県の浦賀に来航しました。"},
@@ -342,11 +357,19 @@ var DB=
 ;
 
 var state={
-  name:"",rank:"S",
+  name:"",rank:"S",range:1,
   questions:[],qIndex:0,score:0,answered:false,
   wrongIds:[],progress:{},
   examMode:false,wrongOnly:false
 };
+
+function getDB(){return state.range===2?DB_2:DB_1;}
+
+function selectRange(r){
+  state.range=r;
+  document.querySelectorAll('.range-card').forEach(function(el){el.classList.remove('selected');});
+  document.getElementById('range-'+r).classList.add('selected');
+}
 
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
@@ -357,18 +380,21 @@ function showScreen(id){
 function startApp(){
   var name=document.getElementById('input-name').value.trim();
   if(!name){alert('お名前を入力してください');return;}
+  if(!document.querySelector('.range-card.selected')){alert('テスト範囲を選んでください');return;}
   state.name=name;
-  var saved=localStorage.getItem('shakaiApp_'+name);
+  var key='shakaiApp_'+name+'_range'+state.range;
+  var saved=localStorage.getItem(key);
   if(saved){try{state.progress=JSON.parse(saved);}catch(e){state.progress={};}}
   state.wrongIds=state.progress.wrongIds||[];
-  document.getElementById('user-chip').textContent='👤 '+name;
+  var rangeLabels={1:'近代〜第一次世界大戦',2:'第二次世界大戦〜戦後改革'};
+  document.getElementById('user-chip').textContent='👤 '+name+' ／ '+rangeLabels[state.range];
   updateRankScreen();
   showScreen('screen-rank');
 }
 
 function saveProgress(){
   state.progress.wrongIds=state.wrongIds;
-  localStorage.setItem('shakaiApp_'+state.name,JSON.stringify(state.progress));
+  localStorage.setItem('shakaiApp_'+state.name+'_range'+state.range,JSON.stringify(state.progress));
 }
 
 function getClearedRanks(){return state.progress.clearedRanks||[];}
@@ -404,13 +430,13 @@ function selectRank(rank){
   if(idx>0 && cleared.indexOf(ranks[idx-1])<0)return;
   state.rank=rank;
   state.examMode=false;state.wrongOnly=false;
-  var qs=DB.filter(function(q){return q.rank===rank;}).sort(function(){return Math.random()-0.5;});
+  var qs=getDB().filter(function(q){return q.rank===rank;}).sort(function(){return Math.random()-0.5;});
   startQuizWith(qs);
 }
 
 function startExamMode(){
   state.examMode=true;state.wrongOnly=false;
-  var qs=DB.filter(function(q){
+  var qs=getDB().filter(function(q){
     return q.rank==='S' && (q.question_type==='text_input'||q.question_type==='short_answer'||q.question_type==='fill_blank');
   }).sort(function(){return Math.random()-0.5;});
   startQuizWith(qs);
@@ -419,7 +445,7 @@ function startExamMode(){
 function startWrongOnlyQuiz(){
   state.wrongOnly=true;state.examMode=false;
   var ids=state.wrongIds;
-  var qs=DB.filter(function(q){return ids.indexOf(q.id)>=0;}).sort(function(){return Math.random()-0.5;});
+  var qs=getDB().filter(function(q){return ids.indexOf(q.id)>=0;}).sort(function(){return Math.random()-0.5;});
   if(qs.length===0){alert('間違えた問題がありません');return;}
   startQuizWith(qs);
 }
@@ -629,7 +655,7 @@ function showResult(){
 
 function showWrongList(){
   var ids=state.wrongIds;
-  var qs=DB.filter(function(q){return ids.indexOf(q.id)>=0;});
+  var qs=getDB().filter(function(q){return ids.indexOf(q.id)>=0;});
   var wrap=document.getElementById('wrong-list-content');
   wrap.innerHTML='';
   if(qs.length===0){
@@ -654,7 +680,8 @@ function retryQuiz(){
 }
 
 function sendDiscord(pct,cleared,mode){
-  var body='📝 **'+state.name+'** さんが挑戦しました\n'+
+  var rangeLabel={1:'近代〜第一次世界大戦',2:'第二次世界大戦〜戦後改革'}[state.range]||'';
+  var body='📝 **'+state.name+'** さんが挑戦しました\n'+'範囲：'+rangeLabel+'\n'+
     '教科：社会（歴史）　モード：'+mode+'\n'+
     '結果：'+state.score+'/'+state.questions.length+'（'+pct+'%）'+
     (cleared?'\n✅ クリア！':'');
