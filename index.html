@@ -175,8 +175,8 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
         <div class="range-sub">産業革命・開国・明治維新・日清日露・WWI</div>
       </div>
       <div class="range-card" id="range-2" onclick="selectRange(2)">
-        <div class="range-name">📚 第二次世界大戦〜戦後改革</div>
-        <div class="range-sub">太平洋戦争・終戦・GHQ・日本国憲法・冷戦</div>
+        <div class="range-name">📚 地理・歴史｜関東・東北＋近代史</div>
+        <div class="range-sub">関東・東北地方／近代産業・大正・恐慌〜戦争前</div>
       </div>
     </div>
     <button class="btn btn-blue" onclick="startApp()">スタート</button>
@@ -356,6 +356,84 @@ var DB_1=
 ]
 ;
 
+var DB_2=
+[
+  {"id":"2G-S001","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"関東地方","question":"関東地方に広がる日本最大の平野を何といいますか。","choices":["関東平野","濃尾平野","越後平野","讃岐平野"],"answer":"関東平野","hint":"日本最大の平野です。","explanation":"関東平野は日本最大の平野で、利根川などの河川が流れています。"},
+  {"id":"2G-S002","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"関東地方","question":"関東平野を流れる、日本最大級の流域面積を持つ川を何といいますか。","choices":["利根川","信濃川","石狩川","北上川"],"answer":"利根川","hint":"坂東太郎とも呼ばれます。","explanation":"利根川は流域面積が日本最大で、関東平野の農業・生活用水を支えています。"},
+  {"id":"2G-S003","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"関東地方","question":"東京・横浜を中心に形成された工業地帯を何といいますか。","choices":["京浜工業地帯","京葉工業地域","中京工業地帯","阪神工業地帯"],"answer":"京浜工業地帯","hint":"京は東京、浜は横浜を指します。","explanation":"京浜工業地帯は東京〜横浜にかけて広がり、機械・化学などの工業が発達しています。"},
+  {"id":"2G-S004","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"関東地方","question":"東京湾岸に広がる、石油化学工業が盛んな工業地域を何といいますか。","choices":["京葉工業地域","京浜工業地帯","北関東工業地域","鹿島臨海工業地域"],"answer":"京葉工業地域","hint":"千葉県の湾岸に広がります。","explanation":"京葉工業地域は千葉県の東京湾岸に広がり、石油化学・鉄鋼などの重化学工業が盛んです。"},
+  {"id":"2G-S005","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"関東地方","question":"都市部で昼間に働く人が多く、通勤・通学で人口が増える現象で、昼間の人口を何といいますか。","choices":["昼間人口","夜間人口","流動人口","定住人口"],"answer":"昼間人口","hint":"昼間に都市に集まる人口です。","explanation":"昼間人口とは昼間に実際にいる人口で、東京都心は夜間人口より昼間人口の方が多くなります。"},
+  {"id":"2G-S006","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"関東地方","question":"都市部でビルや舗装道路が熱を蓄え、周辺より気温が高くなる現象を何といいますか。","choices":["ヒートアイランド現象","温室効果","フェーン現象","エルニーニョ現象"],"answer":"ヒートアイランド現象","hint":"都市が島のように熱くなります。","explanation":"ヒートアイランド現象はアスファルトや建物が熱を蓄え、都市の気温が周辺より高くなる現象です。"},
+  {"id":"2G-S007","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"関東地方","question":"人口が集中しすぎて交通渋滞・住宅不足などの問題が起きることを何といいますか。","choices":["過密","過疎","都市化","郊外化"],"answer":"過密","hint":"人が密集しすぎる状態です。","explanation":"過密とは人口が一か所に集中しすぎる状態で、交通渋滞・住宅不足・ゴミ問題などが生じます。"},
+  {"id":"2G-S008","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"関東地方","question":"大都市周辺で、新鮮な野菜を都市に供給するために行われる農業を何といいますか。","choices":["近郊農業","促成栽培","抑制栽培","稲作"],"answer":"近郊農業","hint":"大都市の近くで行う農業です。","explanation":"近郊農業は大都市近郊で行われ、新鮮な野菜・花などを消費地に素早く届けられます。"},
+  {"id":"2G-S009","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"関東地方","question":"山間部などで人口が減少し、地域の活力が低下している状態を何といいますか。","choices":["過疎","過密","少子化","高齢化"],"answer":"過疎","hint":"人口が少なくなりすぎる状態です。","explanation":"過疎とは人口が著しく減少し、地域社会の維持が困難になる状態です。関東の山間部でも見られます。"},
+  {"id":"2G-S010","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"関東地方","question":"第三次産業とはどのような産業ですか。","choices":["商業・サービス業","農業・林業","製造業・建設業","水産業"],"answer":"商業・サービス業","hint":"第一次・第二次以外の産業です。","explanation":"第三次産業は商業・金融・情報・観光などのサービス業で、東京では就業者の大半を占めます。"},
+  {"id":"2G-S011","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"東北地方","question":"東北地方の中央を南北に走る山脈を何といいますか。","choices":["奥羽山脈","飛騨山脈","赤石山脈","越後山脈"],"answer":"奥羽山脈","hint":"東北の背骨と呼ばれます。","explanation":"奥羽山脈は東北地方の中央を南北に走り、東北地方の気候に大きな影響を与えています。"},
+  {"id":"2G-S012","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"東北地方","question":"東北地方の太平洋側に広がる、複雑に入り組んだ海岸線を何といいますか。","choices":["リアス海岸","砂浜海岸","岩石海岸","三角州"],"answer":"リアス海岸","hint":"三陸海岸が有名です。","explanation":"三陸海岸のリアス海岸は、山地が沈降してできた複雑な地形で、養殖業が盛んです。"},
+  {"id":"2G-S013","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"東北地方","question":"東北地方の太平洋側に夏に吹く冷たい北東の風を何といいますか。","choices":["やませ","からっ風","フェーン","季節風"],"answer":"やませ","hint":"冷害の原因になる風です。","explanation":"やませは夏に太平洋側から吹く冷たく湿った風で、日照不足や低温をもたらし冷害の原因になります。"},
+  {"id":"2G-S014","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"東北地方","question":"東北地方で最も盛んな農業を答えてください。","choices":["稲作","畑作","果樹栽培","酪農"],"answer":"稲作","hint":"東北は日本有数の米の産地です。","explanation":"東北地方は日本有数の稲作地帯で、秋田・山形などが有名な米の産地です。"},
+  {"id":"2G-S015","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"東北地方","question":"青森県が生産量日本一を誇る果物は何ですか。","choices":["りんご","さくらんぼ","もも","なし"],"answer":"りんご","hint":"青森といえばこの果物です。","explanation":"青森県はりんごの生産量が全国1位で、冷涼な気候がりんご栽培に適しています。"},
+  {"id":"2G-S016","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"東北地方","question":"山形県が生産量日本一を誇る果物は何ですか。","choices":["さくらんぼ","りんご","もも","ぶどう"],"answer":"さくらんぼ","hint":"山形といえばこの果物です。","explanation":"山形県はさくらんぼの生産量が全国1位で、高品質なブランド品として知られています。"},
+  {"id":"2G-S017","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"東北地方","question":"青森市で行われる東北を代表する祭りを何といいますか。","choices":["ねぶた祭","竿燈まつり","七夕まつり","花笠まつり"],"answer":"ねぶた祭","hint":"大きな山車が練り歩く祭りです。","explanation":"ねぶた祭は青森市の夏祭りで、大きな灯籠山車（ねぶた）が街を練り歩く東北三大祭りの一つです。"},
+  {"id":"2G-S018","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"東北地方","question":"秋田市で行われる、提灯を竿の先に飾る祭りを何といいますか。","choices":["竿燈まつり","ねぶた祭","七夕まつり","花笠まつり"],"answer":"竿燈まつり","hint":"竿に提灯をつけて操ります。","explanation":"竿燈まつりは秋田市の夏祭りで、提灯をつけた竿燈を巧みに操る技が見どころです。"},
+  {"id":"2G-S019","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"東北地方","question":"2011年に発生した、東北地方に大きな被害をもたらした災害を何といいますか。","choices":["東日本大震災","阪神・淡路大震災","関東大震災","南海トラフ地震"],"answer":"東日本大震災","hint":"2011年3月11日に発生しました。","explanation":"東日本大震災は2011年3月11日に発生し、巨大津波が三陸海岸などを襲い、甚大な被害をもたらしました。"},
+  {"id":"2G-S020","rank":"S","question_type":"multiple_choice","subject":"地理","unit":"東北地方","question":"三陸海岸のリアス海岸で盛んな、人工的に魚や貝を育てる漁業を何といいますか。","choices":["養殖","沖合漁業","遠洋漁業","沿岸漁業"],"answer":"養殖","hint":"育てる漁業です。","explanation":"三陸海岸のリアス海岸は複雑な地形が波を遮るため、かきやわかめの養殖が盛んです。"},
+  {"id":"2G-A001","rank":"A","question_type":"fill_blank","subject":"地理","unit":"関東地方","question":"関東地方に広がる日本最大の平野を（　　　）という。","choices":[],"answer":"関東平野","hint":"日本最大の平野です。","explanation":"関東平野は面積約1万7000㎢で日本最大の平野です。"},
+  {"id":"2G-A002","rank":"A","question_type":"fill_blank","subject":"地理","unit":"関東地方","question":"東京・横浜を中心とする工業地帯を（　　　）という。","choices":[],"answer":"京浜工業地帯","hint":"京（東京）と浜（横浜）を合わせた名前です。","explanation":"京浜工業地帯はかつて日本最大の工業地帯でしたが、現在は工場の郊外移転が進んでいます。"},
+  {"id":"2G-A003","rank":"A","question_type":"fill_blank","subject":"地理","unit":"関東地方","question":"都市部で気温が周辺より高くなる現象を（　　　）という。","choices":[],"answer":"ヒートアイランド現象","hint":"島のように熱くなります。","explanation":"ヒートアイランド現象対策として、屋上緑化や透水性舗装などが行われています。"},
+  {"id":"2G-A004","rank":"A","question_type":"fill_blank","subject":"地理","unit":"関東地方","question":"大都市の近くで新鮮な野菜などを供給する農業を（　　　）という。","choices":[],"answer":"近郊農業","hint":"都市の近くで行う農業です。","explanation":"近郊農業は輸送コストが低く、新鮮な状態で消費地に届けられる利点があります。"},
+  {"id":"2G-A005","rank":"A","question_type":"fill_blank","subject":"地理","unit":"関東地方","question":"山間部などで人口が減り、地域の維持が困難になる状態を（　　　）という。","choices":[],"answer":"過疎","hint":"人口が少なくなりすぎます。","explanation":"過疎地域では学校や病院の閉鎖、交通機関の廃止など生活に必要なサービスが失われていきます。"},
+  {"id":"2G-A006","rank":"A","question_type":"fill_blank","subject":"地理","unit":"関東地方","question":"昼間に実際にいる人口を（　　　）、夜間に実際にいる人口を（　　　）という。","choices":[],"answer":"昼間人口・夜間人口","hint":"昼と夜で人口が変わります。","explanation":"東京都心部は昼間人口が夜間人口を大幅に上回り、周辺のベッドタウンでは逆に夜間人口が多くなります。"},
+  {"id":"2G-A007","rank":"A","question_type":"fill_blank","subject":"地理","unit":"東北地方","question":"東北地方の中央を南北に走る山脈を（　　　）という。","choices":[],"answer":"奥羽山脈","hint":"東北の背骨です。","explanation":"奥羽山脈は東北地方の日本海側と太平洋側の気候を分ける役割を果たしています。"},
+  {"id":"2G-A008","rank":"A","question_type":"fill_blank","subject":"地理","unit":"東北地方","question":"三陸海岸に見られる、複雑に入り組んだ海岸を（　　　）という。","choices":[],"answer":"リアス海岸","hint":"ギザギザした海岸線です。","explanation":"リアス海岸は養殖業に適した入り江が多く、かき・わかめ・ほたての養殖が盛んです。"},
+  {"id":"2G-A009","rank":"A","question_type":"fill_blank","subject":"地理","unit":"東北地方","question":"東北地方の太平洋側に夏に吹く冷たい北東の風を（　　　）という。","choices":[],"answer":"やませ","hint":"冷害の原因になる風です。","explanation":"やませが長く続くと日照不足・低温となり、稲の生育に悪影響を及ぼして冷害が起きます。"},
+  {"id":"2G-A010","rank":"A","question_type":"fill_blank","subject":"地理","unit":"東北地方","question":"青森県で生産量日本一の果物は（　　　）、山形県で生産量日本一の果物は（　　　）である。","choices":[],"answer":"りんご・さくらんぼ","hint":"青森といえばりんご、山形といえば…","explanation":"東北地方は果樹栽培も盛んで、青森のりんご・山形のさくらんぼは全国トップの生産量を誇ります。"},
+  {"id":"2G-A011","rank":"A","question_type":"fill_blank","subject":"地理","unit":"東北地方","question":"青森市の夏祭りを（　　　）、秋田市の夏祭りを（　　　）という。","choices":[],"answer":"ねぶた祭・竿燈まつり","hint":"どちらも東北三大祭りです。","explanation":"東北三大祭りには青森のねぶた祭・秋田の竿燈まつり・仙台の七夕まつりがあります。"},
+  {"id":"2G-A012","rank":"A","question_type":"fill_blank","subject":"地理","unit":"東北地方","question":"2011年3月11日に発生した大災害を（　　　）という。","choices":[],"answer":"東日本大震災","hint":"巨大な津波が東北を襲いました。","explanation":"東日本大震災では巨大地震と津波により多くの命が奪われ、現在も復興が続いています。"},
+  {"id":"2G-A013","rank":"A","question_type":"multiple_choice","subject":"地理","unit":"東北地方","question":"東北新幹線が通ることで東北地方にもたらされた最大の効果は何ですか。","choices":["東京との時間距離が縮まり、観光客や物流が増えた","工場が増えて雇用が生まれた","農業生産量が増えた","人口が増えた"],"answer":"東京との時間距離が縮まり、観光客や物流が増えた","hint":"時間距離の短縮が大きな効果です。","explanation":"東北新幹線の開通により東京との時間距離が大幅に短縮され、観光・ビジネス・物流が活性化しました。"},
+  {"id":"2G-A014","rank":"A","question_type":"fill_blank","subject":"地理","unit":"関東地方","question":"千葉県の東京湾岸に広がる石油化学工業が盛んな工業地域を（　　　）という。","choices":[],"answer":"京葉工業地域","hint":"京（東京）と葉（千葉）を合わせた名前です。","explanation":"京葉工業地域は石油化学・鉄鋼・製紙などの重化学工業が集積しています。"},
+  {"id":"2G-B001","rank":"B","question_type":"short_answer","subject":"地理","unit":"関東地方","question":"東京で昼間人口が夜間人口より多くなる理由を説明してください。","choices":[],"answer":"周辺の都市から多くの人が通勤・通学で東京に集まってくるため","hint":"通勤・通学が関係しています。","explanation":"東京都心は周辺のベッドタウン（埼玉・千葉・神奈川など）から大量の通勤・通学者が流入するため昼間人口が増えます。"},
+  {"id":"2G-B002","rank":"B","question_type":"short_answer","subject":"地理","unit":"関東地方","question":"ヒートアイランド現象が起きる原因を二つ挙げてください。","choices":[],"answer":"アスファルトやコンクリートが熱を蓄えること、エアコンや自動車からの排熱が多いこと","hint":"人工物と排熱が原因です。","explanation":"ヒートアイランド現象はアスファルト・コンクリートによる熱の蓄積と、エアコン・自動車などの人工排熱が重なって起きます。"},
+  {"id":"2G-B003","rank":"B","question_type":"short_answer","subject":"地理","unit":"東北地方","question":"やませが東北地方の農業に与える影響を説明してください。","choices":[],"answer":"夏に冷たい風が吹いて気温が上がらず、日照不足になって稲が育たない冷害が起きる","hint":"冷害の原因になります。","explanation":"やませによる冷害は東北地方の稲作に大きな打撃を与えてきました。現在は品種改良などで対策が進んでいます。"},
+  {"id":"2G-B004","rank":"B","question_type":"short_answer","subject":"地理","unit":"東北地方","question":"三陸海岸のリアス海岸が養殖業に適している理由を説明してください。","choices":[],"answer":"複雑に入り組んだ地形が波を防ぎ、穏やかな入り江が養殖に適した環境を作るため","hint":"地形が波を防ぎます。","explanation":"リアス海岸の入り江は波が穏やかで水深もあり、かき・わかめ・ほたてなどの養殖に最適な環境です。"},
+  {"id":"2G-B005","rank":"B","question_type":"short_answer","subject":"地理","unit":"東北地方","question":"東北地方の山間部で過疎が進んでいる理由を説明してください。","choices":[],"answer":"農業だけでは生活が難しく、若者が就職のために都市へ移住するため人口が減っていく","hint":"若者の都市への移住が原因です。","explanation":"山間部では農業収入が不安定で、教育・医療などの生活環境も整いにくいため、若者が都市に流出し高齢化が進みます。"},
+  {"id":"2H-S001","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"近代産業と文化","question":"明治時代に日本の輸出の中心となった繊維製品を何といいますか。","choices":["生糸","綿糸","麻","絹織物"],"answer":"生糸","hint":"蚕の繭から作ります。","explanation":"明治時代、生糸は日本最大の輸出品で、外貨獲得に大きく貢献しました。"},
+  {"id":"2H-S002","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"近代産業と文化","question":"1901年に福岡県に設立された、日本初の本格的な製鉄所を何といいますか。","choices":["八幡製鉄所","富岡製糸場","大阪紡績会社","横須賀造船所"],"answer":"八幡製鉄所","hint":"福岡県北九州市にあります。","explanation":"八幡製鉄所は日清戦争の賠償金を使って設立され、日本の重工業発展の基盤となりました。"},
+  {"id":"2H-S003","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"近代産業と文化","question":"栃木県の足尾銅山から流れ出た鉱毒が農地や川を汚染した事件を何といいますか。","choices":["足尾銅山鉱毒事件","水俣病","イタイイタイ病","四日市ぜんそく"],"answer":"足尾銅山鉱毒事件","hint":"田中正造が被害を訴えました。","explanation":"足尾銅山鉱毒事件は日本最初の公害問題で、田中正造が農民を代表して明治天皇に直訴しようとしました。"},
+  {"id":"2H-S004","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"近代産業と文化","question":"足尾銅山鉱毒事件で農民の救済を訴えた政治家は誰ですか。","choices":["田中正造","板垣退助","伊藤博文","大久保利通"],"answer":"田中正造","hint":"明治天皇への直訴で有名です。","explanation":"田中正造は国会議員を辞職してまで鉱毒問題に取り組み、日本初の公害反対運動の先駆者となりました。"},
+  {"id":"2H-S005","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"第一次世界大戦","question":"1914年、オーストリアの皇太子が暗殺された事件を何といいますか。","choices":["サラエボ事件","ボストン茶会事件","バスティーユ事件","二・二六事件"],"answer":"サラエボ事件","hint":"第一次世界大戦のきっかけです。","explanation":"1914年のサラエボ事件でオーストリア皇太子がセルビア人に暗殺され、第一次世界大戦が始まりました。"},
+  {"id":"2H-S006","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"第一次世界大戦","question":"1917年にレーニンが指導してロシアで起きた革命を何といいますか。","choices":["ロシア革命","フランス革命","産業革命","明治維新"],"answer":"ロシア革命","hint":"世界初の社会主義政権が誕生しました。","explanation":"ロシア革命により世界初の社会主義政権が誕生し、ロシアは第一次世界大戦から離脱しました。"},
+  {"id":"2H-S007","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"大正デモクラシー","question":"1918年に米の値段が急騰し、全国で暴動が起きた出来事を何といいますか。","choices":["米騒動","打ちこわし","百姓一揆","シベリア出兵"],"answer":"米騒動","hint":"米の値段が上がって民衆が怒りました。","explanation":"1918年の米騒動は富山県から全国に広がり、寺内内閣が退陣するきっかけとなりました。"},
+  {"id":"2H-S008","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"大正デモクラシー","question":"米騒動後に初めて本格的な政党内閣を組織した人物は誰ですか。","choices":["原敬","板垣退助","大隈重信","伊藤博文"],"answer":"原敬","hint":"平民宰相と呼ばれました。","explanation":"原敬は1918年に初めて本格的な政党内閣を組織し、「平民宰相」として親しまれました。"},
+  {"id":"2H-S009","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"大正デモクラシー","question":"1925年に制定された、25歳以上の男子全員に選挙権を与える法律を何といいますか。","choices":["普通選挙法","治安維持法","大日本帝国憲法","国家総動員法"],"answer":"普通選挙法","hint":"財産に関わらず選挙権が与えられました。","explanation":"1925年の普通選挙法で25歳以上の男子全員が選挙権を得ましたが、同年制定の治安維持法で社会主義運動は弾圧されました。"},
+  {"id":"2H-S010","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"恐慌から戦争へ","question":"1929年にアメリカで始まり世界中に広まった経済の大不況を何といいますか。","choices":["世界恐慌","昭和恐慌","金融危機","バブル崩壊"],"answer":"世界恐慌","hint":"1929年にアメリカから始まりました。","explanation":"1929年にアメリカのウォール街で株価が暴落し、世界中に経済不況が広まりました。"},
+  {"id":"2H-S011","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"恐慌から戦争へ","question":"1931年に関東軍が満州で起こした軍事行動を何といいますか。","choices":["満州事変","日中戦争","五・一五事件","二・二六事件"],"answer":"満州事変","hint":"中国東北部で起きた事件です。","explanation":"1931年、日本の関東軍が南満州鉄道を爆破し、それを口実に満州全土を占領した事件です。"},
+  {"id":"2H-S012","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"恐慌から戦争へ","question":"1932年に海軍の青年将校が犬養毅首相を暗殺した事件を何といいますか。","choices":["五・一五事件","二・二六事件","満州事変","サラエボ事件"],"answer":"五・一五事件","hint":"5月15日に起きた事件です。","explanation":"五・一五事件で犬養毅首相が暗殺され、政党内閣の時代が終わり軍部の発言力が強まりました。"},
+  {"id":"2H-S013","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"恐慌から戦争へ","question":"1936年に陸軍の青年将校が大臣などを殺傷した事件を何といいますか。","choices":["二・二六事件","五・一五事件","満州事変","日中戦争"],"answer":"二・二六事件","hint":"2月26日に起きた事件です。","explanation":"二・二六事件は陸軍青年将校がクーデターを起こした事件で、この後軍部の政治への影響力がさらに強まりました。"},
+  {"id":"2H-S014","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"恐慌から戦争へ","question":"1937年に始まった日本と中国の全面戦争を何といいますか。","choices":["日中戦争","日清戦争","日露戦争","太平洋戦争"],"answer":"日中戦争","hint":"1937年から始まった中国との戦争です。","explanation":"1937年の盧溝橋事件をきっかけに日中戦争が始まり、長期戦となって日本の国力を消耗させました。"},
+  {"id":"2H-S015","rank":"S","question_type":"multiple_choice","subject":"歴史","unit":"恐慌から戦争へ","question":"戦時中に国民生活を統制するために結成された組織を何といいますか。","choices":["大政翼賛会","国会期成同盟","自由党","立憲改進党"],"answer":"大政翼賛会","hint":"ほぼすべての政党が合流した組織です。","explanation":"1940年に結成された大政翼賛会により、ほとんどの政党が解散して一つの組織にまとめられ、軍部主導の政治が確立しました。"},
+  {"id":"2H-A001","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"近代産業と文化","question":"明治時代の最大の輸出品で、蚕の繭から作られる製品を（　　　）という。","choices":[],"answer":"生糸","hint":"絹の原料になります。","explanation":"生糸の輸出で得た外貨は日本の近代化の資金となり、富岡製糸場などで大量生産が行われました。"},
+  {"id":"2H-A002","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"近代産業と文化","question":"1901年に設立された日本初の本格的な製鉄所を（　　　）という。","choices":[],"answer":"八幡製鉄所","hint":"福岡県にあります。","explanation":"八幡製鉄所の設立により日本は鉄鋼の国内生産が可能になり、重工業の基盤が整いました。"},
+  {"id":"2H-A003","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"近代産業と文化","question":"足尾銅山の鉱毒問題を議会で訴えた政治家を（　　　）という。","choices":[],"answer":"田中正造","hint":"明治天皇への直訴で有名です。","explanation":"田中正造は議員を辞職して天皇への直訴を試みるなど、公害問題解決に生涯をかけました。"},
+  {"id":"2H-A004","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"第一次世界大戦","question":"1914年にオーストリア皇太子が暗殺された事件を（　　　）という。","choices":[],"answer":"サラエボ事件","hint":"第一次世界大戦のきっかけです。","explanation":"サラエボ事件はボスニアのサラエボで起き、これが第一次世界大戦勃発の引き金となりました。"},
+  {"id":"2H-A005","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"第一次世界大戦","question":"第一次世界大戦後のパリ講和会議で結ばれた条約を（　　　）という。","choices":[],"answer":"ベルサイユ条約","hint":"ドイツに厳しい内容の条約です。","explanation":"ベルサイユ条約でドイツは領土・植民地を失い、巨額の賠償金と軍備制限を課されました。"},
+  {"id":"2H-A006","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"第一次世界大戦","question":"1920年に設立された世界初の国際平和機構を（　　　）という。","choices":[],"answer":"国際連盟","hint":"ウィルソン大統領が提唱しました。","explanation":"国際連盟はウィルソン大統領の提唱で設立されましたが、アメリカ自身は議会の反対で加盟しませんでした。"},
+  {"id":"2H-A007","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"大正デモクラシー","question":"1918年に米の価格高騰で全国に広まった民衆の暴動を（　　　）という。","choices":[],"answer":"米騒動","hint":"富山県から始まりました。","explanation":"米騒動は富山県の主婦たちの行動がきっかけで全国に広がり、寺内内閣が退陣しました。"},
+  {"id":"2H-A008","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"大正デモクラシー","question":"米騒動後に本格的な政党内閣を組織した、「平民宰相」と呼ばれた人物を（　　　）という。","choices":[],"answer":"原敬","hint":"初めての本格的な政党内閣です。","explanation":"原敬は爵位を持たない初めての首相で「平民宰相」と呼ばれ、政党政治の発展に貢献しました。"},
+  {"id":"2H-A009","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"大正デモクラシー","question":"1925年に制定された、25歳以上の男性全員に選挙権を与える法律を（　　　）という。","choices":[],"answer":"普通選挙法","hint":"財産に関係なく選挙権が与えられました。","explanation":"普通選挙法により有権者が大幅に増えましたが、同時に社会主義を取り締まる治安維持法も制定されました。"},
+  {"id":"2H-A010","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"大正デモクラシー","question":"大正時代に広まった、民主主義・自由主義的な風潮を（　　　）という。","choices":[],"answer":"大正デモクラシー","hint":"大正時代の民主主義運動です。","explanation":"大正デモクラシーは普通選挙・言論の自由・労働運動など民主的な動きが広まった時代の風潮です。"},
+  {"id":"2H-A011","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"恐慌から戦争へ","question":"1929年にアメリカから始まった世界的な経済不況を（　　　）という。","choices":[],"answer":"世界恐慌","hint":"株価の大暴落から始まりました。","explanation":"世界恐慌により各国の貿易が激減し、失業者が急増しました。日本でも昭和恐慌として深刻な打撃を受けました。"},
+  {"id":"2H-A012","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"恐慌から戦争へ","question":"1931年に関東軍が起こした、満州占領のきっかけとなった事件を（　　　）という。","choices":[],"answer":"満州事変","hint":"南満州鉄道爆破が発端です。","explanation":"満州事変後、日本は満州国を建国しましたが、国際連盟から批判され脱退するきっかけとなりました。"},
+  {"id":"2H-A013","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"恐慌から戦争へ","question":"1940年に結成された、ほぼ全政党が合流した戦時体制の組織を（　　　）という。","choices":[],"answer":"大政翼賛会","hint":"政党が解散して一つにまとめられました。","explanation":"大政翼賛会の結成により議会政治は形骸化し、軍部主導の戦時体制が完成しました。"},
+  {"id":"2H-A014","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"恐慌から戦争へ","question":"戦時中に食料や衣料などを国民に割り当てた制度を（　　　）という。","choices":[],"answer":"配給制","hint":"物資を平等に配る制度です。","explanation":"配給制により国民は自由に物を買えなくなり、「ぜいたくは敵だ」というスローガンが広まりました。"},
+  {"id":"2H-A015","rank":"A","question_type":"fill_blank","subject":"歴史","unit":"恐慌から戦争へ","question":"1937年に始まった日本と中国の全面戦争を（　　　）という。","choices":[],"answer":"日中戦争","hint":"盧溝橋事件がきっかけです。","explanation":"日中戦争は長期化し、日本は多くの兵力と資源を消耗することになりました。"},
+  {"id":"2H-B001","rank":"B","question_type":"short_answer","subject":"歴史","unit":"近代産業と文化","question":"八幡製鉄所が設立された資金はどこから来ましたか。","choices":[],"answer":"日清戦争で清から得た賠償金","hint":"日清戦争の賠償金が使われました。","explanation":"日清戦争で得た賠償金約2億両を使って八幡製鉄所が建設され、日本の重工業発展の礎となりました。"},
+  {"id":"2H-B002","rank":"B","question_type":"short_answer","subject":"歴史","unit":"近代産業と文化","question":"足尾銅山鉱毒事件が「日本初の公害問題」と言われる理由を説明してください。","choices":[],"answer":"鉱山から流れ出た有毒物質が川や農地を汚染し、住民の健康や生活に深刻な被害を与えた最初の事例だから","hint":"工業化の影の部分を示した事件です。","explanation":"足尾銅山鉱毒事件は産業発展の陰で環境汚染と住民被害が起きた日本初の公害問題で、田中正造が国会で追及しました。"},
+  {"id":"2H-B003","rank":"B","question_type":"short_answer","subject":"歴史","unit":"大正デモクラシー","question":"普通選挙法と治安維持法が同じ年に制定されたことはどのような意味がありますか。","choices":[],"answer":"民主主義を広げる一方で、社会主義などの過激な運動は取り締まるという、政府の矛盾した姿勢を示している","hint":"権利を与えつつ、弾圧も行いました。","explanation":"1925年に普通選挙法で参政権を拡大する一方、治安維持法で社会主義・共産主義運動を厳しく取り締まりました。"},
+  {"id":"2H-B004","rank":"B","question_type":"short_answer","subject":"歴史","unit":"恐慌から戦争へ","question":"五・一五事件と二・二六事件が日本政治に与えた影響を説明してください。","choices":[],"answer":"政党政治が終わりを告げ、軍部が政治に強い影響力を持つようになった","hint":"軍部の力が強まりました。","explanation":"五・一五事件で政党内閣が終わり、二・二六事件後は軍部の政治介入がさらに強まり、戦争への道が開かれました。"},
+  {"id":"2H-B005","rank":"B","question_type":"short_answer","subject":"歴史","unit":"恐慌から戦争へ","question":"世界恐慌が日本の軍国主義化につながった理由を説明してください。","choices":[],"answer":"不況で生活が苦しくなった国民が、満州など海外への進出を主張する軍部の考えを支持するようになったから","hint":"不況→軍部台頭という流れです。","explanation":"世界恐慌による不況と失業増大の中、軍部は満州進出による解決を主張し、国民の支持を得て政治的発言力を高めました。"}
+];
+
 var state={
   name:"",rank:"S",range:1,
   questions:[],qIndex:0,score:0,answered:false,
@@ -400,6 +478,8 @@ function saveProgress(){
 function getClearedRanks(){return state.progress.clearedRanks||[];}
 
 function updateRankScreen(){
+  var sw=document.getElementById('subject-select-wrap');
+  if(sw)sw.innerHTML='';
   var cleared=getClearedRanks();
   var ranks=['S','A','B'];
   ranks.forEach(function(r,i){
@@ -430,7 +510,42 @@ function selectRank(rank){
   if(idx>0 && cleared.indexOf(ranks[idx-1])<0)return;
   state.rank=rank;
   state.examMode=false;state.wrongOnly=false;
-  var qs=getDB().filter(function(q){return q.rank===rank;}).sort(function(){return Math.random()-0.5;});
+  if(state.range===2){
+    showSubjectSelect(rank);
+  } else {
+    var qs=getDB().filter(function(q){return q.rank===rank;}).sort(function(){return Math.random()-0.5;});
+    startQuizWith(qs);
+  }
+}
+
+function showSubjectSelect(rank){
+  var d=document.getElementById('subject-select-wrap');
+  if(!d){
+    d=document.createElement('div');
+    d.id='subject-select-wrap';
+    d.style.cssText='margin-top:1rem;border-top:1px solid var(--border);padding-top:1rem';
+    document.querySelector('#screen-rank .card').appendChild(d);
+  }
+  var html='<div class="sec-title" style="margin-bottom:0.75rem">分野を選んでください</div>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
+  html+='<button class="btn" onclick="startSubjectQuiz(0)">🗾 地理</button>';
+  html+='<button class="btn" onclick="startSubjectQuiz(1)">📜 歴史</button>';
+  html+='<button class="btn" onclick="startSubjectQuiz(2)" style="grid-column:1/-1">🔀 地理・歴史 混合</button>';
+  html+='</div>';
+  d.innerHTML=html;
+}
+
+function startSubjectQuiz(subjectCode){
+  state.examMode=false;state.wrongOnly=false;
+  var qs;
+  if(subjectCode===2){
+    qs=getDB().filter(function(q){return q.rank===state.rank;});
+  } else if(subjectCode===0){
+    qs=getDB().filter(function(q){return q.rank===state.rank && q.subject==='地理';});
+  } else {
+    qs=getDB().filter(function(q){return q.rank===state.rank && q.subject==='歴史';});
+  }
+  qs=qs.sort(function(){return Math.random()-0.5;});
   startQuizWith(qs);
 }
 
@@ -680,7 +795,7 @@ function retryQuiz(){
 }
 
 function sendDiscord(pct,cleared,mode){
-  var rangeLabel={1:'近代〜第一次世界大戦',2:'第二次世界大戦〜戦後改革'}[state.range]||'';
+  var rangeLabel={1:'近代〜第一次世界大戦',2:'地理・歴史｜関東・東北＋近代史'}[state.range]||'';
   var body='📝 **'+state.name+'** さんが挑戦しました\n'+'範囲：'+rangeLabel+'\n'+
     '教科：社会（歴史）　モード：'+mode+'\n'+
     '結果：'+state.score+'/'+state.questions.length+'（'+pct+'%）'+
